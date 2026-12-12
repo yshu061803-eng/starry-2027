@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111c2a"><meta name="description" content="和奶蛙、奶狗、奶蛋、奶鼠一起敲响零点，点亮四方星宿。书书祝您新年快乐"><meta property="og:title" content="一响新岁 · 奶蛙的跨年钟楼"><meta property="og:description" content="亲手敲响零点，收下书书的星河祝福。"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>一响新岁 · 奶蛙的跨年钟楼</title><style>:root{color-scheme:dark;--ivory:#fff2d9;--gold:#f2c37e;--ink:#101a27;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+#cut{position:absolute;inset:0;background:#101827;opacity:0;pointer-events:none}
+#reference-sheet{position:absolute;inset:0;display:grid;place-items:center;background:#efe9dd}
+#reference-sheet img{display:block;position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(76svh,96vw,calc(100svh - 142px));height:auto;object-fit:contain}
+#studio-tabs{position:absolute;z-index:3;top:max(20px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;border:1px solid #bcac96;border-radius:22px;background:#f7f1e5}
+#studio-tabs button{border:0;border-radius:20px;background:transparent;color:#65574e;font:14px/1.4 system-ui;padding:8px 18px;white-space:nowrap}
+#studio-tabs button[aria-pressed=true]{background:#753a2d;color:#fff3df}
+body[data-step="studio"] #experience:after,body[data-step="studio"] .tools,body[data-step="studio"] .dateline,body[data-step="studio"] footer{display:none}
+body[data-step="studio"] header,body[data-step="studio"] .heading,body[data-step="studio"] .brand small{color:#49392d;text-shadow:none}
+body[data-step="studio"] .heading{top:92px;left:4vw}body[data-step="studio"] .heading h1{font-size:clamp(28px,3.6vw,52px)}
+body[data-step="studio"] .controls{bottom:max(17px,env(safe-area-inset-bottom))}
+body[data-step="studio"] #live{color:#635244;text-shadow:0 1px 1px #fcf5e7}
+body.lighting .heading{display:none}
+body.lighting .controls{bottom:max(45px,calc(env(safe-area-inset-bottom) + 44px))}
+@media(min-width:751px){
+  body.lighting .controls{right:4vw;left:auto;transform:none;width:max-content}
+}
+#motion-controls{display:flex;align-items:center;gap:15px;width:100%;padding:7px 15px 7px 8px;border:1px solid #cbbba5;background:#faf6ecf2;border-radius:32px;color:#624631;box-sizing:border-box;pointer-events:auto}
+#motion-controls button{background:#753a2d;color:#fff3df;border:0;border-radius:24px;min-width:72px;min-height:37px;font-size:14px}
+#motion-time{width:100%;min-width:40px;flex:1;height:28px;accent-color:#934230;cursor:ew-resize;touch-action:none}
+#motion-stamp{font:14px/1.2 Georgia,serif;font-variant-numeric:tabular-nums;min-width:45px}
+body.demonstrating #live{margin:7px 0 4px;font-size:12px}
+body.demonstrating #action{background:transparent;color:#6a3b2b;border:0;box-shadow:none;min-height:32px;padding:3px 10px;font-size:14px}
+body.demonstrating #action .spark{display:none}
+@media(max-width:590px){
+  body[data-step="studio"] header{display:none}
+  body[data-step="studio"] #studio-tabs{top:max(15px,env(safe-area-inset-top));right:auto;left:50%;transform:translateX(-50%)}
+}
+@media(max-height:540px) and (orientation:landscape){
+  body.demonstrating #motion-controls{gap:5px;padding:4px 8px 4px 4px}
+  body.demonstrating #motion-play{min-width:48px}
+  body.demonstrating #motion-stamp{display:none}
+}
+@media(max-width:750px){body[data-step="studio"] .heading{display:none}body[data-step="studio"] .brand{font-size:13px}#studio-tabs{left:auto;right:16px;top:14px;transform:none}#studio-tabs button{padding:8px 13px}}
+body[data-step="laugh"] .heading p{max-width:24em}
+@media(min-width:751px){body[data-step="laugh"] .controls{left:auto;right:clamp(25px,6vw,96px);transform:none;width:max-content}}
+@media(max-width:750px){body[data-step="laugh"] .heading{top:clamp(62px,8.6svh,84px)}body[data-step="laugh"] .heading h1{font-size:clamp(27px,7vw,37px)}body[data-step="laugh"] .heading .dateline{display:none}}
+*{box-sizing:border-box}body{margin:0;background:#101a27;color:var(--ivory);font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}button{touch-action:manipulation;color:inherit;font:inherit;cursor:pointer}button:focus-visible{outline:2px solid #fff4c5;outline-offset:4px}[hidden]{display:none!important}
+#experience{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100vh;height:100svh;background:radial-gradient(at 50% 48%,#394150,#101b2c 70%)}
+#view{position:absolute;width:100%;height:100%;inset:0;touch-action:none;user-select:none;cursor:grab;outline:0}#view.drag{cursor:grabbing}
+#experience:after{content:"";inset:0;position:absolute;pointer-events:none;z-index:0;background:linear-gradient(180deg,#0a14204d,transparent 18%,transparent 76%,#080e1724 87%,#080e17ac),radial-gradient(ellipse at center,transparent 55%,#09131d45)}
+header,.heading,.controls,footer{position:absolute;z-index:2}header{inset:max(20px,env(safe-area-inset-top)) clamp(18px,4vw,64px) auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.brand{display:flex;align-items:center;gap:11px;font:600 18px/1.14 var(--serif);letter-spacing:.14em}.brand small{display:block;font:9px/1.6 Georgia,serif;letter-spacing:.19em;color:#d8c7ae}.seal{width:24px;padding:3px 0;border:1px solid #e38269;box-shadow:inset 0 0 0 2px #af4c36;background:#ac432d;text-align:center;font:13px/1.04 var(--serif);color:#ffe7bb;letter-spacing:0}
+.tools{display:flex;align-items:center;gap:15px;pointer-events:auto}.tools time,.year-mark{font:15px/1.2 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.12em}.tools button{border:1px solid #eacfa85c;border-radius:50%;background:#19223085;width:44px;height:44px;display:grid;place-items:center}.tools svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}.mute,[aria-pressed="false"] .waves{display:none}[aria-pressed="false"] .mute{display:initial}
+.heading{left:clamp(23px,7vw,112px);top:clamp(85px,16vh,160px);pointer-events:none;max-width:390px;text-shadow:0 2px 12px #09121dc2}.dateline{display:flex;align-items:center;gap:10px;color:var(--gold);font:12px/1.5 var(--serif);letter-spacing:.16em}.dateline b{height:1px;width:30px;background:#d6a662}
+h1{font:500 clamp(46px,6vw,88px)/1.13 var(--serif);margin:10px 0 11px;letter-spacing:.08em}.heading p{margin:0;color:#f1e4cf;font-size:clamp(14px,1.3vw,18px);letter-spacing:.03em}
+.controls{left:50%;transform:translateX(-50%);bottom:max(64px,calc(env(safe-area-inset-bottom) + 45px));display:flex;align-items:center;flex-direction:column;text-align:center;width:min(92%,450px);pointer-events:none}.controls button,.controls #collection{pointer-events:auto}.hint{font-size:14px;margin:0 0 12px;text-shadow:0 2px 8px #000,0 1px 2px #000;color:#fff1d9;letter-spacing:.06em}.primary{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;min-width:166px;padding:9px 24px;border:1px solid #f4ce91;border-radius:5px;background:linear-gradient(135deg,#f4d5a2,#dba35e);box-shadow:inset 0 0 0 3px #ddb17b,0 4px 25px #0b10164a;color:#3c271f;font-weight:650;letter-spacing:.09em}.primary:active{transform:scale(.98)}.primary:disabled{filter:saturate(.5);cursor:default}.spark{font-size:17px;color:#8b452a}.secondary{display:flex;justify-content:center;gap:14px}.secondary button{border:none;background:transparent;min-height:36px;text-decoration:underline;text-underline-offset:4px;color:#fff0d3;font-size:14px}
+footer{inset:auto clamp(18px,4vw,64px) max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ebcba338;padding-top:10px;color:#cfbfa7;pointer-events:none}.year-mark,.route{display:flex;align-items:center;gap:7px}.year-mark{font-size:12px}.year-mark i,.route i{width:16px;height:1px;background:#bba48280}.route{font-size:12px}.route .on{color:#ffc783}.route .on:before{content:"◆";font-size:7px;margin-right:4px;vertical-align:middle}
+#failure{position:fixed;z-index:5;inset:20% 8% auto;background:#233043;padding:24px;max-width:440px;margin:auto;border:1px solid #c9a87d}#failure button{padding:8px 16px;background:#4a3d34;border:1px solid #c6aa7b}
+@media(max-width:750px){.heading{top:clamp(77px,10.8svh,110px);left:23px}.heading p{font-size:14px}.controls{bottom:max(50px,calc(env(safe-area-inset-bottom) + 36px))}h1{font-size:clamp(38px,9.5vw,53px);margin:6px 0}.dateline{font-size:11px}.tools{gap:10px}header{top:max(12px,env(safe-area-inset-top))}.brand{font-size:16px}.hint{margin-bottom:9px}}
+@media(max-height:630px){.heading{top:62px}.heading h1{font-size:33px}.heading p{font-size:13px}.brand small{display:none}.controls{bottom:39px}.hint{margin:0 0 5px;font-size:12px}.primary{min-height:44px}.secondary button{min-height:33px}.dateline{display:none}#collection{margin-bottom:3px}footer{padding-top:4px;bottom:7px}}
+@media(orientation:landscape) and (max-height:540px){.heading{top:72px;width:28%}.controls{width:29%;left:auto;right:2%;transform:none;bottom:42px}.primary{min-width:125px}.hint{max-width:180px}#collection{gap:2px}#collection button{width:40px;height:40px}}
+/* Keep the star field free of captions. The live region and controls still
+   announce the name and the progress of each blessing to screen readers. */
+body:is([data-step=atlas],[data-step=wish]) :is(.brand,.heading,footer,#time),body[data-step=wish] header{display:none}
+body:is([data-step=atlas],[data-step=wish]) #live{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;margin:0}
+body:is([data-step=atlas],[data-step=wish]) #experience:after{background:radial-gradient(ellipse at 50% 47%,transparent 51%,#00051655 100%)}
+body[data-step=atlas] header{inset:max(16px,env(safe-area-inset-top)) max(18px,2.3vw) auto}
+body[data-step=atlas] .tools{margin-left:auto}
+body[data-step=atlas] header button{display:grid;place-items:center;pointer-events:auto;border-radius:50%;border:1px solid #ffedc43d;color:#ffeecfcc;background:#12132640;width:44px;height:44px}
+body[data-step=atlas] header button:hover{border-color:#fff1c19e;color:#fff}
+#ground svg{stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;fill:none;width:21px}
+body[data-step=atlas] .controls{left:50%;right:auto;bottom:max(1.4svh,env(safe-area-inset-bottom));transform:translateX(-50%);width:auto}
+#collection{display:flex;gap:0}
+#collection button{display:grid;position:relative;place-items:center;background:transparent;border:0;width:44px;height:44px;padding:0;filter:drop-shadow(0 0 4px #ffb54b88)}
+#collection button:before{content:"";width:13px;height:13px;background:#ffe5aabb;clip-path:polygon(50% 0%,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0% 50%,36% 36%,50% 0%,50% 23%,43% 43%,23% 50%,43% 57%,50% 77%,57% 57%,77% 50%,57% 43%,50% 23%)}
+#collection button:not(:last-child):after{content:"";position:absolute;top:50%;left:calc(50% + 10px);height:1px;width:24px;background:#fff3d651}
+#collection button[aria-pressed=true]:before,#collection button:hover:before{background:#fff6cb;clip-path:polygon(50% 0%,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0% 50%,36% 36%);transform:scale(1.23)}
+#collection button[aria-pressed=true]{filter:drop-shadow(0 0 6px #ffba4c) drop-shadow(0 0 2px #ffd077)}
+#view.on-star:not(.drag){cursor:pointer}
+/* A single text-free control replaces the four diamonds when all are lit. */
+body[data-step=wish] .controls{left:50%;right:auto;bottom:max(1.4svh,env(safe-area-inset-bottom));transform:translateX(-50%);width:auto}
+#advance{display:grid;place-items:center;color:#ffe1a3;background:transparent;border:none;width:108px;height:46px;padding:0;filter:drop-shadow(0 0 5px #ffb7528a)}
+#advance svg{width:92px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#advance .wings{stroke-width:.75;opacity:.76}
+#advance .gather{fill:currentColor;stroke-width:.8}
+#advance:hover,#advance:focus-visible{color:#fff7de;filter:drop-shadow(0 0 8px #ffbc49)}
+#advance .down,body[data-step=wish] #advance :is(.next,.gather){display:none}
+body[data-step=wish] #advance .down{display:inline}
+body.ready #view:not(.drag){cursor:pointer}
+body[data-step=wish] #view.drag{cursor:default}
+@media(max-height:500px){body:is([data-step=wish],[data-step=atlas]) .controls{bottom:env(safe-area-inset-bottom,0px)}}
+#subtitle span{display:inline-block;white-space:nowrap}
+/* Reserve the clear sky above the west roofs for the opening title. */
+@media(min-width:751px) and (min-height:631px){
+  body[data-step=yard] .heading{left:4vw;top:clamp(79px,11.5svh,124px);max-width:27vw}
+  body[data-step=yard] .heading h1{font-size:clamp(38px,5.1vw,79px)}
+  body[data-step=yard] .heading p{max-width:26vw}
+}
+@media(max-aspect-ratio:1/1) and (min-height:631px){
+  body[data-step=yard] .heading{top:clamp(70px,9svh,106px);left:5vw;max-width:90vw}
+  body[data-step=yard] .heading h1{font-size:clamp(34px,7.3vw,48px);margin:5px 0}
+  body[data-step=yard] .heading p{max-width:87vw}
+}
+/* Keep the point of contact between the three friends and the steps clear. */
+@media(min-aspect-ratio:3/2) and (min-width:960px){
+  body[data-step=yard]:not(.lighting) .controls{left:auto;right:3.7vw;width:max-content;transform:none}
+}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:3/2) and (min-height:541px){
+  body:is([data-step=yard],[data-step=laugh]) .controls{left:50%;transform:translateX(-50%);bottom:46px;right:auto;width:max-content;flex-direction:row;gap:16px}
+  body:is([data-step=yard],[data-step=laugh]) .hint{display:none}
+}
+
+/* Keep the canvas edge to edge. Only interactive controls and text avoid
+   display cutouts, including the side cutout when the phone is rotated. */
+:root{
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px);
+  --edge-l:max(clamp(14px,4vw,64px),calc(var(--safe-l) + 9px));
+  --edge-r:max(clamp(14px,4vw,64px),calc(var(--safe-r) + 9px));
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header,footer{left:var(--edge-l);right:var(--edge-r)}
+.tools{pointer-events:none}
+.tools button{pointer-events:auto;flex:none;padding:0}
+.tools svg{height:20px;pointer-events:none}
+.tools button:active{background:#4d3b2bdb;border-color:var(--gold)}
+body:not([data-step=yard]):not([data-step=laugh]) #share{display:none}
+body[data-step=atlas] header{left:max(18px,2.3vw,calc(var(--safe-l) + 8px));right:max(18px,2.3vw,calc(var(--safe-r) + 8px))}
+body[data-step=studio] .controls{bottom:max(12px,calc(var(--safe-b) + 4px))}
+.secondary button{text-shadow:0 1px 5px #0c1422,0 1px 2px #0c1422}
+@media(max-width:750px),(max-height:540px){
+  header{top:max(9px,calc(var(--safe-t) + 4px))}
+  .tools{gap:clamp(6px,2.3vw,11px)}
+  .brand,.tools time,.primary,.secondary button{white-space:nowrap}
+  .secondary button{min-height:40px}
+  body:is([data-step=yard],[data-step=laugh]) .heading{
+    top:max(clamp(62px,9svh,98px),calc(var(--safe-t) + 56px));left:var(--edge-l)
+  }
+  footer{bottom:max(7px,calc(var(--safe-b) + 2px));padding-top:6px}
+  body[data-step=studio] #studio-tabs{top:max(10px,calc(var(--safe-t) + 4px))}
+  #studio-tabs button{min-height:40px}
+}
+@media(max-width:359px){
+  .brand{gap:7px;font-size:14px}.brand small{display:none}
+  .tools time{font-size:13px;letter-spacing:.06em}
+  .route,.year-mark{gap:5px;font-size:11px}
+}
+/* Short portrait screens have room for two actions side by side, under
+   the four friends. Keep the hint on its own line and the clock tappable. */
+@media(orientation:portrait) and (max-height:760px),
+      (orientation:portrait) and (min-aspect-ratio:1/2) and (max-width:750px){
+  body:is([data-step=yard],[data-step=laugh]) .controls{
+    width:max-content;max-width:calc(100% - var(--edge-l) - var(--edge-r));
+    bottom:calc(var(--safe-b) + 40px);left:50%;right:auto;transform:translateX(-50%);
+    display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;
+    gap:6px clamp(9px,4vw,18px)
+  }
+  body:is([data-step=yard],[data-step=laugh]) .hint{grid-column:1/-1;margin:0;font-size:13px}
+  .primary{min-width:136px;min-height:44px;padding:8px 15px;gap:7px}
+  .secondary button{min-height:44px}
+  body.lighting #action:disabled{grid-column:1/-1;justify-self:center}
+  body.lighting #action:disabled + .secondary{display:none}
+  body[data-step=studio].demonstrating .controls{gap:0}
+}
+@media(orientation:portrait) and (max-height:760px){
+  body[data-step=yard] .dateline{display:none}
+  body:is([data-step=yard],[data-step=laugh]) .heading h1{font-size:clamp(27px,5.4svh,35px);margin:2px 0 4px}
+  body:is([data-step=yard],[data-step=laugh]) .heading p{font-size:13px}
+}
+@media(orientation:portrait) and (max-height:540px){
+  footer{display:none}
+  body:is([data-step=yard],[data-step=laugh]) .controls{bottom:calc(var(--safe-b) + 10px)}
+  body[data-step=studio].demonstrating #live{position:absolute;clip-path:inset(50%)}
+}
+@media(orientation:landscape) and (max-height:540px){
+  body:is([data-step=yard],[data-step=laugh]) .heading{width:min(30vw,270px);top:max(58px,calc(var(--safe-t) + 52px))}
+  body[data-step=laugh] .heading{width:min(35vw,260px);text-wrap:balance}
+  body:is([data-step=yard],[data-step=laugh]) .heading h1{font-size:clamp(23px,5vw,34px);margin:0 0 6px;white-space:nowrap}
+  .heading p{font-size:clamp(12px,2vw,14px)}
+  #subtitle span{display:block}
+  body:is([data-step=yard],[data-step=laugh]) .controls{
+    width:max-content;left:auto;right:max(12px,calc(var(--safe-r) + 6px));
+    bottom:calc(var(--safe-b) + 36px);transform:none
+  }
+  .primary{font-size:15px;min-width:128px;padding:7px 13px;gap:7px}
+  body[data-step=studio] .controls{right:max(10px,calc(var(--safe-r) + 6px));width:28vw}
+  body[data-step=studio] .heading{left:var(--edge-l)}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:591px) and (max-width:750px){
+  body[data-step=studio] #studio-tabs{right:var(--edge-r)}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:620px){
+  body:is([data-step=yard],[data-step=laugh]) .controls{width:122px}
+  .primary{font-size:14px;min-width:120px;padding:7px 9px;gap:5px}
+  .hint{font-size:11px;letter-spacing:0;text-wrap:balance}
+  .secondary button{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:440px) and (max-width:740px){
+  body[data-step=laugh] .hint{position:absolute;clip-path:inset(50%)}
+  body[data-step=laugh] .controls{bottom:calc(var(--safe-b) + 9px)}
+  body[data-step=laugh] footer{display:none}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-aspect-ratio:8/5),
+      (orientation:landscape) and (max-width:510px){
+  footer{display:none}
+  body:is([data-step=yard],[data-step=laugh]) .controls{
+    left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--safe-b) + 4px);
+    flex-direction:row;gap:12px;width:max-content
+  }
+  body:is([data-step=yard],[data-step=laugh]) .hint{position:absolute;clip-path:inset(50%)}
+}
+
+
+#loading,#share-panel{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;color:#fff1d3}
+#loading{background:radial-gradient(ellipse at 53% 38%,#263555 0,#101d38 41%,#080f1f 89%);flex-direction:column;padding:22px;text-align:center}
+.boot-title,#share-title,#failure h2{font-family:"Songti SC","STSong",SimSun,serif;font-weight:500}
+.boot-title{font-size:clamp(32px,8vw,58px);letter-spacing:.2em;text-indent:.2em;margin:7px auto 18px}
+.boot-stars{color:#ffc787;text-shadow:0 0 16px #ffbb56}
+#loading-text{color:#f6dcb2;font-size:14px;letter-spacing:.15em}
+.boot-line{margin:21px 0;width:min(11rem,60vw);height:2px;overflow:hidden;background:#fce4b128}
+.boot-line:after{content:"";display:block;background:linear-gradient(90deg,transparent,#ffdda0,transparent);width:80%;height:100%;animation:glow-stage 1.6s infinite ease-in-out}
+@keyframes glow-stage{from{transform:translateX(-100%)}to{transform:translateX(130%)}}
+@media(prefers-reduced-motion:reduce){.boot-line:after{animation:none;margin:auto}}
+#share-panel{background:#061127aa;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.send-card,#failure{color:#ffeed6;padding:24px;border:1px solid #f9cc8882;border-radius:14px;box-shadow:0 18px 80px #030712aa;background:linear-gradient(150deg,#2c3851,#111d32 80%);max-width:390px}
+.send-card{position:relative;box-sizing:border-box;width:100%;max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+#share-title,#failure h2{font-size:24px;margin:0 0 12px;color:#ffdfab;letter-spacing:.06em}
+#share-tip,#share-note,#failure p{font-size:15px;line-height:1.6;margin:10px 0}
+#share-note:empty{display:none}
+#share-note{color:#ffcf8f}
+#close-share{position:absolute;top:8px;right:9px;font:26px/1 system-ui;width:44px;height:44px;background:transparent;border:none}
+#share-address,#quality{font-size:16px;color:#fff3d9;padding:9px 10px;background:#1e2a42;border:1px solid #e7c39061;border-radius:6px}
+#share-address{width:100%;user-select:text;-webkit-user-select:text}
+.send-actions,.quality-row{display:flex;gap:10px;align-items:center;margin:14px 0 0}
+.send-actions button,#failure button{background:#f9d59a;color:#492714;font-size:16px;font-weight:600;min-height:44px;border-radius:6px;border:1px solid #ecc78e;flex:1 0 auto}
+#send:not([hidden])+#save-share{background:#392a1c55;color:#ffe3bc}
+.quality-row{border-top:1px solid #ebcf9330;padding-top:15px;justify-content:space-between}
+.send-card small{display:block;color:#dbd4c5;font-size:13px;margin-top:10px}
+#failure{z-index:10;max-height:85vh;overflow:auto;top:6%;bottom:6%;height:fit-content}
+@media(max-height:460px){.send-card{padding:14px 20px}.quality-row{margin-top:10px;padding-top:8px}#share-title{font-size:20px;margin-bottom:4px}.send-actions{margin-top:8px}}
+</style></head>
+<body data-step="yard">
+<div id="loading" role="status">
+  <div class="boot-stars" aria-hidden="true">✧　✦　✧</div>
+  <div class="boot-title">一响新岁</div>
+  <div id="loading-text">正在点亮钟楼与星河</div>
+  <span class="boot-line" aria-hidden="true"></span>
+  <noscript>请用支持 JavaScript 和 WebGL 2 的浏览器打开此网页。聊天文件预览无法播放时，请先保存并解压。</noscript>
+</div>
+<main id="experience">
+  <canvas id="view" aria-label="三维钟楼和星空，可拖动环绕，双指缩放"></canvas>
+  <div id="cut" aria-hidden="true"></div>
+  <div id="reference-sheet" hidden><img id="reference-image" alt="用户指定的舞狮奶蛙原图，双手托狮，左脚抬起"></div>
+  <div id="studio-tabs" role="group" aria-label="奶蛙造型与动作" hidden>
+    <button type="button" id="motion-tab" aria-pressed="false">点火动作</button>
+    <button type="button" id="model-tab" aria-pressed="true">三维模型</button>
+    <button type="button" id="image-tab" aria-pressed="false">参考原图</button>
+  </div>
+  <header><button id="ground" hidden type="button" aria-label="回到钟楼"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><div class="brand"><span class="seal" aria-hidden="true">元<br>旦</span><span>跨年钟楼<small>NEW YEAR'S EVE</small></span></div>
+    <div class="tools"><time id="time">23:59</time><button id="share" type="button" aria-label="分享与画质" title="分享与画质"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg></button><button id="audio" type="button" aria-label="关闭声音" aria-pressed="true" title="声音开关"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg></button></div>
+  </header>
+  <section class="heading" aria-live="polite"><div class="dateline"><b></b><span id="date-label">二〇二六年十二月三十一日</span></div><h1 id="headline">一响新岁</h1><p id="subtitle">亲手敲响零点，和奶蛙一起迎接 2027。</p></section>
+  <section class="controls" aria-label="场景操作">
+    <div id="motion-controls" hidden>
+      <button type="button" id="motion-play">暂停</button>
+      <input type="range" id="motion-time" aria-label="点火动作进度" min="0" step=".01" value="0">
+      <output id="motion-stamp" for="motion-time">0.00 s</output>
+    </div>
+    <div id="collection" role="group" aria-label="四方祝星" hidden></div>
+    <button id="advance" type="button" hidden aria-label="让星尘汇成词">
+      <svg viewBox="0 0 92 44" aria-hidden="true">
+        <path class="wings" d="M2 22h20m48 0h20M26 22l3-2 3 2-3 2zM60 22l3-2 3 2-3 2z"/>
+        <path class="gather" d="M43 11q1.8 9 9 10-7.3 1-9 10-1.7-9-9-10 7.3-1 9-10ZM53 8q.8 4 4 4.5-3.2.5-4 4.5-.8-4-4-4.5 3.2-.5 4-4.5Z"/>
+        <path class="next" d="M54 21l4 4-4 4"/>
+        <path class="down" d="m37 19 9 8 9-8m-16-5 7 6 7-6"/>
+      </svg>
+    </button>
+    <p id="live" class="hint" aria-live="polite">拖动环顾广场，点钟面敲钟</p>
+    <button id="action" class="primary" type="button"><span class="spark" aria-hidden="true">✦</span><span id="action-label">敲钟迎新</span></button>
+    <div class="secondary"><button id="inspect" type="button">近看奶蛙动作</button><button id="again" hidden type="button">重新敲钟</button></div>
+  </section>
+  <footer><span class="year-mark">2026 <i></i> 2027</span><div class="route" aria-label="场景进度"><span class="on">钟楼</span><i></i><span>星图</span><i></i><span>祝福</span></div></footer>
+</main>
+<div id="share-panel" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
+  <div class="send-card">
+    <button id="close-share" type="button" aria-label="关闭">×</button>
+    <h2 id="share-title">分享新岁祝福</h2>
+    <p id="share-tip"></p>
+    <input id="share-address" type="text" readonly aria-label="分享地址" hidden>
+    <div class="send-actions"><button type="button" id="send" hidden>系统分享</button><button type="button" id="save-share">复制链接</button></div>
+    <p id="share-note" role="status"></p>
+    <div class="quality-row"><label for="quality">画质</label><select id="quality"><option value="auto">自动适配</option><option value="full">原始精度</option></select></div>
+    <small>自动适配会按帧率调整分辨率，保留完整模型和粒子。</small>
+  </div>
+</div>
+<aside id="failure" role="alert" hidden><h2>打开跨年钟楼</h2><p>这个浏览器暂时无法绘制三维场景。请用支持 WebGL 2 的系统浏览器打开本页。</p><button onclick="location.reload()">重新加载</button></aside>
+
+<script defer src="./clock-OXIIAUD2.js" onerror="document.getElementById('failure').hidden=false;document.querySelector('#failure p').textContent='未能载入网页，请核对资源目录或网络后重新打开。'"></script></body><!-- Three.js
+The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
+</html>
