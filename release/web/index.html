@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111c2a"><meta name="description" content="和奶蛙、奶狗、奶蛋、奶鼠一起敲响零点，点亮四方星宿。书书祝您新年快乐"><meta property="og:title" content="一响新岁 · 奶蛙的跨年钟楼"><meta property="og:description" content="亲手敲响零点，收下书书的星河祝福。"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>一响新岁 · 奶蛙的跨年钟楼</title><style>:root{color-scheme:dark;--ivory:#fff2d9;--gold:#f2c37e;--ink:#101a27;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="application-version" content="2027.0-town.2"><meta name="theme-color" content="#111c2a"><meta name="description" content="和奶蛙、奶狗、奶豆、奶蛋、奶鼠一起敲响零点，点亮四方星宿。书书祝您新年快乐"><meta property="og:title" content="一响新岁 · 奶蛙的跨年钟楼"><meta property="og:description" content="亲手敲响零点，收下书书的星河祝福。"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>一响新岁 · 奶蛙的跨年钟楼</title><style>:root{color-scheme:dark;--ivory:#fff2d9;--gold:#f2c37e;--ink:#101a27;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
 #cut{position:absolute;inset:0;background:#101827;opacity:0;pointer-events:none}
 #reference-sheet{position:absolute;inset:0;display:grid;place-items:center;background:#efe9dd}
 #reference-sheet img{display:block;position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(76svh,96vw,calc(100svh - 142px));height:auto;object-fit:contain}
@@ -202,6 +202,47 @@ body[data-step=studio] .controls{bottom:max(12px,calc(var(--safe-b) + 4px))}
   body:is([data-step=yard],[data-step=laugh]) .hint{position:absolute;clip-path:inset(50%)}
 }
 
+/* The four viewfinders use hand-drawn silhouettes of the actual stops. */
+#tour-open,#tour-back{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#4c2925e8,#2b1716e8);color:#ffe3b0;border:1px solid #d9a167bd;box-shadow:inset 0 0 0 3px #fae2b20b,0 2px 10px #0b121f55;text-decoration:none;letter-spacing:.06em;border-radius:22px;min-height:38px;padding:4px 14px;font:600 15px/1.2 var(--serif);white-space:nowrap}
+body .secondary{align-items:center;gap:14px}body[data-step=yard]:not(.lighting) .secondary{margin-top:9px}
+#tour-open svg,#tour-back svg,#tour-bar svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round}
+#tour-open:hover,#tour-back:hover{background:#814339}
+#tour-mask{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 52% 44%,#303647,#0c1322 90%);z-index:1}
+body.touring :is(.heading,.controls,footer,header .brand,#ny-marks,#album){display:none!important}
+body.touring #experience:after{background:linear-gradient(#0c101e78,transparent 16%,transparent 74%,#060b199c)}
+#tour-bar{display:flex;align-items:stretch;justify-content:center;position:absolute;left:50%;transform:translateX(-50%);z-index:4;width:min(450px,94vw);bottom:max(15px,calc(var(--safe-b) + 9px));padding:4px;border:1px solid #e3b77e85;box-shadow:0 8px 25px #0004,inset 0 0 0 3px #11101b3b;border-radius:19px;background:linear-gradient(115deg,#172032ed,#101523e6);color:#f9e6c9}
+#tour-bar button{display:flex;flex-direction:column;justify-content:center;gap:4px;align-items:center;width:25%;min-height:62px;border-radius:14px;font:500 clamp(13px,3.6vw,16px)/1.2 var(--serif);letter-spacing:.05em;border:1px solid transparent;background:none;padding:5px 0}
+#tour-bar button svg{width:31px;height:25px;stroke:#ffcf8c;stroke-width:1.6}
+#tour-bar button[aria-pressed=true]{background:linear-gradient(#a44230,#6e291f);border-color:#ffaa69ad;color:#ffe7bc;box-shadow:inset 0 0 0 2px #ffc47c14}
+#tour-hint{position:absolute;bottom:calc(100% + 9px);white-space:nowrap;letter-spacing:.06em;text-shadow:0 1px 4px #000,0 1px 5px #000;font-size:12px;pointer-events:none}
+#tour-hint.fade{opacity:0;transition:opacity .8s 3s}
+.tour-moving #tour-bar,.tour-moving #tour-back{pointer-events:none}
+@media(orientation:portrait) and (max-height:760px),(orientation:portrait) and (min-aspect-ratio:1/2) and (max-width:750px){
+  body[data-step=yard]:not(.lighting) .secondary{gap:4px;margin:0}
+  #tour-open{font-size:14px;padding:3px 10px;min-height:40px}
+  body[data-step=yard]:not(.lighting) .controls{grid-template-columns:auto auto;column-gap:8px}
+  body[data-step=yard]:not(.lighting) #inspect{position:absolute;right:0;top:calc(100% + 2px);font-size:11px;min-height:28px;text-shadow:0 1px 4px #000}
+  body[data-step=yard]:not(.lighting) footer .route{visibility:hidden}
+}
+@media(orientation:landscape) and (max-height:550px){
+  #tour-bar{width:clamp(340px,62vw,435px);bottom:max(7px,var(--safe-b));padding:3px;border-radius:16px}
+  #tour-bar button{min-height:38px;font-size:13px;flex-direction:row;gap:4px;letter-spacing:0}
+  #tour-bar button svg{width:20px}
+  #tour-hint{display:none}
+  body[data-step=yard]:not(.lighting) .secondary{gap:4px;flex-direction:column;margin-top:5px}
+  #tour-open{min-height:36px;font-size:14px}
+  body[data-step=yard]:not(.lighting) #inspect{min-height:26px;font-size:12px}
+}
+@media(max-height:540px) and (orientation:portrait){body[data-step=yard]:not(.lighting) .controls{bottom:34px}}
+
+:is(#shop-stops,#bridge-stops){pointer-events:auto;position:absolute;z-index:4;bottom:max(95px,calc(var(--safe-b) + 89px));left:50%;transform:translateX(-50%);display:flex;align-items:center;padding:3px;gap:2px;background:linear-gradient(#35201ceb,#160f1de8);border-radius:24px;box-shadow:0 4px 13px #0004,inset 0 0 0 1px #d9a167a6}
+:is(#shop-stops,#bridge-stops) button{font:600 14px/1.3 var(--serif);border-radius:20px;background:none;border:1px solid transparent;min-height:37px;letter-spacing:.06em;color:#ffeace;white-space:nowrap;padding:3px 13px}
+:is(#shop-stops,#bridge-stops) button[aria-pressed=true]{background:linear-gradient(#ffda96,#e1ac69);border-color:#fff0c3;color:#531e11;box-shadow:inset 0 0 0 2px #ffead544}
+.tour-moving :is(#shop-stops,#bridge-stops){pointer-events:none}
+@media(orientation:landscape) and (max-height:550px){
+  :is(#shop-stops,#bridge-stops){left:max(10px,calc(5px + env(safe-area-inset-left)));top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;border-radius:18px}
+  :is(#shop-stops,#bridge-stops) button{width:100%;font-size:13px;min-height:36px;padding:4px 8px}
+}
 
 #loading,#share-panel{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;color:#fff1d3}
 #loading{background:radial-gradient(ellipse at 53% 38%,#263555 0,#101d38 41%,#080f1f 89%);flex-direction:column;padding:22px;text-align:center}
@@ -230,6 +271,163 @@ body[data-step=studio] .controls{bottom:max(12px,calc(var(--safe-b) + 4px))}
 .send-card small{display:block;color:#dbd4c5;font-size:13px;margin-top:10px}
 #failure{z-index:10;max-height:85vh;overflow:auto;top:6%;bottom:6%;height:fit-content}
 @media(max-height:460px){.send-card{padding:14px 20px}.quality-row{margin-top:10px;padding-top:8px}#share-title{font-size:20px;margin-bottom:4px}.send-actions{margin-top:8px}}
+
+/* Hand-stamped invitations echo the copper fittings on the clock. */
+#album{position:relative;color:#fcda91;border-color:#e8af6e9c;background:linear-gradient(125deg,#682a2cf0,#41171bc9)}
+#album b{position:absolute;right:-4px;bottom:-2px;width:17px;height:17px;color:#673326;background:#ffe0a0;border-radius:50%;font:600 12px/17px Georgia}
+#ny-marks{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.ny-marker{--lamp:#c34a2c;position:absolute;left:0;top:0;background:transparent;border:0;padding:0;white-space:nowrap;pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:46px;height:44px;filter:drop-shadow(0 2px 4px #16090580)}
+.ny-marker i{width:21px;height:18px;border-radius:40% 40% 46% 46%;border:1px solid #ffd390;box-shadow:inset 0 0 6px #ffcd61,0 0 12px #fa803186;background:repeating-linear-gradient(90deg,#ffb74e80 0 1px,transparent 1px 5px),var(--lamp);position:relative;transition:transform .2s;animation:ny-breathe 3s ease-in-out infinite alternate}
+.ny-marker i:before,.ny-marker i:after{content:"";position:absolute;left:3px;right:3px;top:-4px;height:3px;border-radius:2px;background:#ffe0a9}
+.ny-marker i:after{top:auto;bottom:-4px;box-shadow:0 3px 0 -1px #ec8d54}
+.ny-marker span{position:absolute;bottom:39px;font:600 13px/1.45 var(--serif);letter-spacing:.04em;border:1px solid #ffd49e7d;background:#371620e0;color:#ffe3b5;padding:4px 7px;border-radius:4px;opacity:0;transition:opacity .2s}
+.ny-marker:is(:hover,:focus-visible) span{opacity:1}
+.ny-marker:is(:hover,:focus-visible) i{transform:scale(1.2)}
+.ny-marker[data-kind=egg] i{background:#273350b8;box-shadow:none;border-color:#eab476}
+.ny-marker[data-kind=done] i,.ny-marker[data-kind=gold] i,.ny-marker[data-kind=ready] i{--lamp:#ffe586;box-shadow:0 0 16px #ffb325}
+.ny-marker[data-kind=gold] i,.ny-marker[data-kind=ready] i{outline:1px solid #fff5ca;outline-offset:3px}
+@keyframes ny-breathe{to{translate:0 -4px}}
+body[data-ny=game] #experience>:not(#view),body[data-ny=festival] #experience>:not(#view),body[data-ny] #experience:after,body.ny-open #experience>:is(.heading,.controls,header,footer,#ny-marks){visibility:hidden}
+body[data-ny=game] #experience:after{display:none}
+.ny-layer,.ny-sheet,.ny-sheet button,#ny-ritual,#ny-ritual button{font-family:var(--serif)}
+.ny-layer{position:fixed;inset:0;z-index:16;display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at center,#0b152659,#080f1eaa);padding:max(14px,var(--safe-t)) max(14px,var(--safe-r)) max(14px,var(--safe-b)) max(14px,var(--safe-l))}
+.ny-sheet{position:relative;outline:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;width:min(100%,440px);max-height:100%;padding:30px 25px 24px;text-align:center;border-radius:8px;background:radial-gradient(ellipse at 50% -30%,#713b35,transparent 61%),linear-gradient(145deg,#202942f9,#101728fd 80%);border:1px solid #f6c47d;box-shadow:inset 0 0 0 5px #11183044,inset 0 0 0 6px #faca7a42,0 18px 74px #0506129e;animation:ny-enter .32s ease}
+.ny-invite{justify-content:flex-end;padding-right:8vw;background:linear-gradient(100deg,#160a0c05 18%,#0d1222c4)}
+.ny-invite .ny-sheet{width:min(370px,45vw);background:radial-gradient(ellipse at 50% 0%,#9b392b,#661f1e 52%,#391217);box-shadow:inset 0 0 0 5px #49171a,inset 0 0 0 6px #dd9d5a93,0 18px 70px #0c0515a6}
+.ny-sheet h2,#ny-ritual h2{font:500 clamp(23px,3.1vw,34px)/1.2 var(--serif);letter-spacing:.14em;text-indent:.14em;color:#ffe8b6;margin:9px 0 18px}
+.ny-kicker{font-size:13px;letter-spacing:.14em;color:#f4c78c}
+.ny-kicker:before,.ny-kicker:after{content:"";display:inline-block;width:20px;vertical-align:middle;height:1px;background:#e7b56888;margin:0 9px}
+.ny-sheet p,.ny-sheet small,.ny-sheet textarea,.ny-sheet input,.ny-sheet .ny-file{font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:.02em}
+.ny-sheet p{color:#fff0ce;margin:8px auto}.ny-sheet small{display:block;color:#efd2ad;font-size:13px}.ny-sheet .ny-sync{margin:15px 0 4px;color:#e2c29b}
+.ny-sheet .ny-error{font-size:13px;color:#ffbb93}.ny-error:empty{display:none}
+.ny-motif{width:54px;height:54px;transform:rotate(45deg);margin:24px auto;border:1px solid #efbb74;box-shadow:inset 0 0 0 3px #6c241e,inset 0 0 0 4px #e9a961;background:linear-gradient(90deg,#fde2a0,#dd9653);display:grid;place-items:center}
+.ny-motif i{font:600 28px/1 var(--serif);transform:rotate(-45deg);color:#7c271b}
+.ny-x{position:absolute;top:8px;right:9px;width:40px;height:40px;background:transparent;border:0;color:#fad093;font:26px/1 Arial!important}
+.ny-actions,.ny-row{margin:18px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.ny-btn{font:600 15px/1.4 var(--serif);white-space:nowrap;min-height:44px;padding:8px 15px;border-radius:5px;color:#ffddaa;background:#161d2acf;border:1px solid #e3b36f94;letter-spacing:.03em}
+.ny-btn.hot{border-color:#ffe7ac;color:#5d2417;background:linear-gradient(145deg,#ffe8b6,#e1a054);box-shadow:inset 0 0 0 3px #bb81464a,0 6px 30px #ef934122}
+.ny-btn.plain{background:none;border-color:transparent}
+.ny-btn:hover{filter:brightness(1.17)}.ny-btn:active{transform:scale(.98)}.ny-btn:disabled{opacity:.57;cursor:wait}
+.ny-sheet textarea,.ny-file{border:1px solid #dfa75675;border-radius:4px;display:block;resize:none;background:#0609164f;color:#fff1d4;padding:11px;width:100%;margin:12px auto;user-select:text;-webkit-user-select:text}
+.ny-sheet textarea{font-size:16px}.ny-sheet textarea::placeholder{color:#ac98a2}
+.ny-result{margin-top:12px;color:#ffd581;letter-spacing:.08em}.ny-file input{display:block;max-width:100%;margin-top:8px;font-size:12px}
+.ny-sheet blockquote{font-size:18px;line-height:1.8;color:#ffdfa7;margin:18px auto;padding:14px;border-block:1px solid #ffcd842b;white-space:pre-wrap;overflow-wrap:anywhere}
+.ny-stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 18px}
+.ny-stamp{display:flex;align-items:center;flex-direction:column;gap:5px;padding:16px 2px 10px;background:linear-gradient(#29344b,#121a2f);border:1px solid #e6c28c69;border-radius:29px 29px 6px 6px;letter-spacing:.04em}
+.ny-stamp i{display:block;width:42px;height:42px;border:1px solid #eaba81;box-shadow:inset 0 0 0 3px #161c2f,inset 0 0 0 4px #d6ae7294;border-radius:50%;font:600 22px/42px var(--serif);color:#e8ca96;margin-bottom:5px}
+.ny-stamp span,.ny-stamp em{font:12px/1.5 var(--serif);letter-spacing:0;color:#ebcfa3}.ny-stamp em{color:#ffdd96}
+.ny-stamp.won,.ny-stamp.gold{background:linear-gradient(#a04031,#571c24)}.ny-stamp.gold i{background:#ffd886;color:#862113;box-shadow:0 0 16px #fcb13570}
+.ny-list{max-height:35vh;overflow:auto}.ny-list button{display:block;width:100%;padding:10px 4px;text-align:left;border:0;border-bottom:1px solid #ecd2af45;background:transparent}
+.ny-list button span{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#ny-toast{pointer-events:none;z-index:24;position:fixed;top:max(13vh,68px);left:50%;transform:translateX(-50%);max-width:88vw;width:max-content;text-align:center;font-size:14px;letter-spacing:.05em;border:1px solid #ffcc838a;color:#ffe3b0;border-radius:5px;background:#241d29ed;box-shadow:0 3px 21px #12091353;padding:9px 16px}
+#ny-ritual{position:fixed;inset:0;pointer-events:none;z-index:4;display:flex;justify-content:space-between;flex-direction:column;text-align:center;padding:max(calc(var(--safe-t) + 8px),20px) var(--edge-r) max(calc(var(--safe-b) + 12px),32px) var(--edge-l);background:linear-gradient(#04091b85,transparent 24%,transparent 74%,#060e228a)}
+.ny-bar-head{display:flex;align-items:center;justify-content:space-between}
+#ny-ritual h2{margin:0;text-shadow:0 2px 11px #070b17}
+#ny-ritual button{pointer-events:auto}
+.ny-bar-foot p{color:#fff3df;letter-spacing:.09em;text-shadow:0 2px 5px #080813,0 0 4px #000;font:14px/1.5 system-ui;margin:0}
+.ny-bar-foot .ny-row{margin-top:9px}
+@keyframes ny-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-aspect-ratio:1/1){
+.ny-invite{justify-content:center;align-items:flex-end;padding:0 12px max(calc(var(--safe-b) + 12px),19px);background:linear-gradient(transparent 30%,#0d1322b8)}
+.ny-invite .ny-sheet{width:min(96%,390px);padding:20px 19px 17px;max-height:46svh}
+.ny-motif{display:none}.ny-invite .ny-sheet h2{margin:5px 0 9px}.ny-sheet{padding-inline:16px}
+.ny-marker i{width:17px;height:15px}.ny-marker span{font-size:11px;padding-inline:4px}
+}
+@media(max-width:400px){.ny-btn{padding-inline:11px;font-size:14px}.ny-stamp span{font-size:11px}.ny-stamp strong{font-size:14px}#ny-ritual h2{font-size:21px}.tools{gap:6px}}
+@media(max-height:550px){.ny-motif{display:none}.ny-sheet{padding:17px 19px}.ny-sheet h2{margin:4px auto 7px}.ny-invite{padding-right:4vw}.ny-actions{margin-top:9px}#ny-ritual{padding-block:9px}.ny-bar-foot p{font-size:12px}.ny-bar-foot .ny-row{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.ny-sheet,.ny-marker i{animation:none}}
+
+
+.ny-game{
+  --paper:#ffe9bc;--gold:#ffce7c;--red:#901f21;--ink:#4f211c;
+  --brush:STKaiti,KaiTi,"Kaiti SC",var(--serif,serif);
+  --edge:max(14px,env(safe-area-inset-left),env(safe-area-inset-right));
+  --top:max(15px,env(safe-area-inset-top));--bottom:max(14px,env(safe-area-inset-bottom));
+  position:fixed;inset:0;overflow:hidden;isolation:isolate;z-index:16;
+  font:16px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff6dd;
+  user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(#100e23ae,transparent 27%,transparent 72%,#1d0a19ae);
+}
+.ny-game [hidden],.ny-game[hidden]{display:none!important}
+.ny-game button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:inherit;border:0;background:none;padding:0;appearance:none;cursor:pointer;min-height:44px;min-width:44px;touch-action:manipulation}
+.ny-game button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ny-game button:focus-visible{outline:2px solid #ffd897;outline-offset:3px}
+.ny-game button:not(.ny-game-hit):active{filter:brightness(1.25);scale:.97}
+.ny-game-zone{position:absolute;inset:0;touch-action:none;outline:none}
+.ny-game[data-game=bean] .ny-game-zone,.ny-game[data-game=mouse] .ny-game-zone{cursor:grab}
+.ny-game .ny-game-zone:active{cursor:grabbing}
+.ny-game .ny-game-hit{position:absolute;transform:translate(-50%,-50%);border-radius:32%;touch-action:none}
+.ny-game-bar,.ny-game-ribbon,.ny-game-scroll{position:absolute;pointer-events:none}
+.ny-game-bar{left:var(--edge);right:var(--edge);top:var(--top);display:flex;align-items:center;justify-content:space-between}
+.ny-game-bar button,.ny-game-tools button,.ny-game-menu button{pointer-events:auto}
+.ny-game-bar button,.ny-game-tools button{
+  padding:0 16px;line-height:1.2;border-radius:40px;background:linear-gradient(145deg,#22172ae8,#31141ae8);
+  border:1px solid #faca8273;color:var(--paper);font-size:14px;box-shadow:inset 0 1px #ffe5ae16,0 4px 14px #12091d4d;
+}
+.ny-game-shop{display:flex;gap:10px;align-items:center;text-shadow:0 2px 6px #210e08;font:700 clamp(21px,3.35vh,32px) var(--brush);letter-spacing:.12em}
+.ny-game-shop span{letter-spacing:0;font:15px var(--brush);line-height:1.1;padding:4px 5px;writing-mode:vertical-rl;color:#ffe2b3;border:1px solid #ffa675;background:#982b25;box-shadow:inset 0 0 0 2px #611919}
+.ny-game-scroll{top:calc(var(--top) + 57px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 46px);text-align:center;line-height:1.2;padding:9px clamp(14px,4vw,34px) 11px;color:#4f201b;
+  background:repeating-linear-gradient(86deg,#98632a0c 0 1px,transparent 1px 4px),linear-gradient(100deg,#f2bc75,#ffefc2 20%,#ffedbd 78%,#f3bb72);
+  box-shadow:0 7px 24px #29091988,inset 0 0 0 3px #ffdca1,inset 0 0 0 4px #ac6735}
+.ny-game-scroll::before,.ny-game-scroll::after{
+  content:"";position:absolute;top:-5px;bottom:-5px;width:9px;border-radius:2px;background:linear-gradient(90deg,#682c19,#b66230 45%,#401b12);
+  border-block:5px solid #efbe6a;box-shadow:0 0 0 1px #704221}
+.ny-game-scroll::before{left:-5px}.ny-game-scroll::after{right:-5px}
+.ny-game-rank{font-size:13px;letter-spacing:.08em;font-weight:600;color:#932f21;font-variant-numeric:tabular-nums}
+.ny-game-scroll strong:not(:empty){display:block;margin-top:4px;font:700 clamp(17px,3.1vh,24px)/1.2 var(--brush)}
+.ny-game-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}
+.ny-game-list span{font:700 clamp(14px,2.56vh,21px) var(--brush);margin-top:5px;padding:0 5px;border-left:1px solid #8a382e55}
+.ny-game-list span:first-child{border-left:0}
+.ny-game-list span.found{color:#286059;text-decoration:line-through}
+.ny-game-ribbon{inset:auto var(--edge) var(--bottom);text-align:center;display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap}
+.ny-game-tip{font-size:clamp(14px,2.2vh,17px);font-weight:500;line-height:1.35;letter-spacing:.028em;text-shadow:0 1px 3px #170913,0 1px 6px #170913,0 2px 13px #170913;text-wrap:balance}
+.ny-game-tip[data-tone=good]{color:#ffdda1}
+.ny-game-tools{display:flex;align-items:center;gap:9px}
+.ny-game-tools:has(>button[hidden]:only-child){display:none}
+.ny-game-tools button[data-action=left],.ny-game-tools button[data-action=right]{width:44px;padding:0}
+.ny-game-tools button[data-action=hint]{color:#ffdda4;border-color:#fac777ad}
+.ny-game button.ny-game-gilt{color:#ffedc5;background:linear-gradient(#b64028,#871920);border:1px solid #edb55e;box-shadow:0 5px 14px #41141636,inset 0 0 0 2px #971e1c,inset 0 0 0 3px #f1ab5d80}
+.ny-game-modal{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:var(--top) var(--edge) var(--bottom);overflow:auto;background:#130d21ad;touch-action:pan-y}
+.ny-game-paper{width:min(378px,94%);text-align:center;position:relative;color:var(--ink);padding:35px 21px 23px;border:2px solid #92432c;
+  box-shadow:0 0 0 2px #e5ad61,0 12px 70px #130515ba,inset 0 0 0 5px #ffdf9a,inset 0 0 0 6px #bd6c39;
+  background:repeating-radial-gradient(circle at 100% 0,#94502507 0 1px,transparent 1px 10px),
+  radial-gradient(ellipse at center,#fff2cd,#fff0c9 40%,#f4c27a);border-radius:12px}
+.ny-game-mark{display:grid;place-items:center;background:#a63022;color:#ffe399;border:2px solid #eac079;
+  width:51px;height:51px;position:absolute;left:50%;top:-26px;transform:translateX(-50%) rotate(-7deg);font:700 31px var(--brush);
+  border-radius:50%;box-shadow:0 3px 9px #78261766,inset 0 0 0 3px #a22c20,inset 0 0 0 4px #f9cc75}
+.ny-game-kicker{letter-spacing:.1em;font-size:13px;color:#963523}
+.ny-game-paper h2{margin:8px 0 10px;color:#872222;font:700 32px var(--brush);letter-spacing:.07em}
+.ny-game-paper p{white-space:pre-line;margin:0 auto 18px;text-wrap:balance;line-height:1.75;font-size:14px}
+.ny-game-menu{display:flex;align-items:center;justify-content:center;gap:4px 8px;flex-wrap:wrap;font-size:15px}
+.ny-game-menu button{border-radius:25px;padding:0 16px;font-weight:600}
+.ny-game-menu button:first-child{flex:0 0 85%;font:700 18px var(--brush);letter-spacing:.14em}
+.ny-game-pop{pointer-events:none;position:absolute;font:700 25px var(--brush);text-shadow:0 2px 5px #541327;color:#fff3a0;
+  animation:ny-game-gain .85s ease-out both;white-space:nowrap}
+.ny-game-pop[data-tone=miss]{color:#ffccbd;font-size:17px}
+@keyframes ny-game-gain{0%{transform:translate(-50%,0) scale(.75);opacity:0}21%{opacity:1}75%{opacity:.98}100%{opacity:0;transform:translate(-50%,-4rem)}}
+@media (max-width:660px) and (min-height:526px){
+  .ny-game-ribbon{flex-direction:column}.ny-game-tip{font-size:14px}
+  .ny-game-scroll{padding-inline:12px}.ny-game-bar button{padding:0 11px}
+}
+.ny-game-narrow .ny-game-list span{font-size:14px;padding-inline:3px}
+.ny-game-narrow .ny-game-shop{font-size:20px;gap:6px}
+.ny-game-short{--top:max(5px,env(safe-area-inset-top));--bottom:max(5px,env(safe-area-inset-bottom))}
+.ny-game-short .ny-game-scroll{top:calc(6px + var(--top));max-width:calc(100% - 222px);padding:5px 12px}
+.ny-game-short .ny-game-shop{display:none}
+.ny-game-short .ny-game-rank{font-size:12px}
+.ny-game-short .ny-game-scroll strong:not(:empty),.ny-game-short .ny-game-list span{font-size:16px;margin-top:2px}
+.ny-game-short .ny-game-tip{font-size:13px}
+.ny-game-short .ny-game-paper{padding:12px 17px}
+.ny-game-short .ny-game-paper h2{font-size:26px;margin:5px 0}
+.ny-game-short .ny-game-paper p{margin-bottom:9px}
+.ny-game-short .ny-game-mark{left:10%;top:-10px;width:35px;height:35px;font-size:21px}
+.ny-game-short .ny-game-menu button:first-child{flex:0 0 auto}
+@media(max-height:525px) and (max-width:660px){
+  .ny-game .ny-game-bar button span{display:none}.ny-game .ny-game-bar button{padding:0}
+  .ny-game-short .ny-game-scroll{max-width:calc(100% - 156px)}
+  .ny-game-short .ny-game-tip{max-width:50%;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.ny-game-pop{animation:none;opacity:0}}
 </style></head>
 <body data-step="yard">
 <div id="loading" role="status">
@@ -248,8 +446,8 @@ body[data-step=studio] .controls{bottom:max(12px,calc(var(--safe-b) + 4px))}
     <button type="button" id="model-tab" aria-pressed="true">三维模型</button>
     <button type="button" id="image-tab" aria-pressed="false">参考原图</button>
   </div>
-  <header><button id="ground" hidden type="button" aria-label="回到钟楼"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><div class="brand"><span class="seal" aria-hidden="true">元<br>旦</span><span>跨年钟楼<small>NEW YEAR'S EVE</small></span></div>
-    <div class="tools"><time id="time">23:59</time><button id="share" type="button" aria-label="分享与画质" title="分享与画质"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg></button><button id="audio" type="button" aria-label="关闭声音" aria-pressed="true" title="声音开关"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg></button></div>
+  <header><button id="ground" hidden type="button" aria-label="回到钟楼"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" id="tour-back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M4 12h17"/></svg>回到广场</button><div class="brand"><span class="seal" aria-hidden="true">元<br>旦</span><span>跨年钟楼<small>NEW YEAR'S EVE</small></span></div>
+    <div class="tools"><button id="album" type="button" aria-label="集福手册和私人存档" title="集福手册与寻灯凭证" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M8 3v2m8-2v2M7 17h10m-5 0v5m-3-3v2m6-2v2M8 5Q2 11 8 17M16 5q6 6 0 12M8 5h8C15 5 8 5 8 5ZM11 5c-3 4-3 8 0 12M13 5c3 4 3 8 0 12"/></svg><b>0</b></button><time id="time">23:59</time><button id="share" type="button" aria-label="分享与画质" title="分享与画质"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg></button><button id="audio" type="button" aria-label="关闭声音" aria-pressed="true" title="声音开关"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg></button></div>
   </header>
   <section class="heading" aria-live="polite"><div class="dateline"><b></b><span id="date-label">二〇二六年十二月三十一日</span></div><h1 id="headline">一响新岁</h1><p id="subtitle">亲手敲响零点，和奶蛙一起迎接 2027。</p></section>
   <section class="controls" aria-label="场景操作">
@@ -269,8 +467,22 @@ body[data-step=studio] .controls{bottom:max(12px,calc(var(--safe-b) + 4px))}
     </button>
     <p id="live" class="hint" aria-live="polite">拖动环顾广场，点钟面敲钟</p>
     <button id="action" class="primary" type="button"><span class="spark" aria-hidden="true">✦</span><span id="action-label">敲钟迎新</span></button>
-    <div class="secondary"><button id="inspect" type="button">近看奶蛙动作</button><button id="again" hidden type="button">重新敲钟</button></div>
+    <div class="secondary"><button id="tour-open" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h20M5 18v-5m14 5v-5M9 18v-5m6 5v-5M3 12q5-1 9-6 4 5 9 6Z M12 3v3M3 9l-1 3 2 1m17-4 1 3-2 1"/></svg>游览古镇</button><button id="inspect" type="button">近看奶蛙动作</button><button id="again" hidden type="button">重新敲钟</button></div>
   </section>
+  <nav id="bridge-stops" aria-label="石桥两岸" hidden>
+    <button type="button">桥头望钟</button><button type="button">临水观舟</button>
+  </nav>
+  <nav id="shop-stops" aria-label="水巷沿街店铺" hidden>
+    <button type="button">花灯坊</button><button type="button">临水茶楼</button><button type="button">年货铺</button>
+  </nav>
+  <nav id="tour-bar" aria-label="古镇观景点" hidden>
+    <span id="tour-hint"></span>
+    <button type="button"><svg viewBox="0 0 36 29"><path d="M6 24h24M3 27h30M9 23v-8m18 8v-8M3 12q9-1 15-9 6 8 15 9l-3 2H6ZM18 1v3m-6 18h12q-2-1-2-4a4 4 0 0 0-8 0q0 3-2 4Z"/></svg>钟楼檐下</button>
+    <button type="button"><svg viewBox="0 0 36 29"><path d="M2 20C7 20 10 6 18 6s11 14 16 14M2 23h8a8 8 0 0 1 16 0h8M5 18v-5m6-3V5m7 1V1m7 9V5m6 13v-5M2 26q4-2 8 0t8 0 8 0 8 0"/></svg>石桥桥头</button>
+    <button type="button"><svg viewBox="0 0 36 29"><path d="M18 0v4m-6 0h12v2H12zM12 6C3 8 3 19 12 21h12c9-2 9-13 0-15ZM15 6q-7 7.5 0 15m6-15q7 7.5 0 15M12 21v2h12v-2m-8 2v4m4-4v4m-2-4v6"/></svg>水巷灯廊</button>
+    <button type="button"><svg viewBox="0 0 36 29"><path d="M2 24q5-4 9-13l4 5 6-12q7 14 13 20M9 24l8-10m10 10-6-9-7 9M4 27h28"/><circle cx="9" cy="6" r="3"/></svg>山城高台</button>
+  </nav>
+  <div id="tour-mask"></div>
   <footer><span class="year-mark">2026 <i></i> 2027</span><div class="route" aria-label="场景进度"><span class="on">钟楼</span><i></i><span>星图</span><i></i><span>祝福</span></div></footer>
 </main>
 <div id="share-panel" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
@@ -281,13 +493,13 @@ body[data-step=studio] .controls{bottom:max(12px,calc(var(--safe-b) + 4px))}
     <input id="share-address" type="text" readonly aria-label="分享地址" hidden>
     <div class="send-actions"><button type="button" id="send" hidden>系统分享</button><button type="button" id="save-share">复制链接</button></div>
     <p id="share-note" role="status"></p>
-    <div class="quality-row"><label for="quality">画质</label><select id="quality"><option value="auto">自动适配</option><option value="full">原始精度</option></select></div>
-    <small>自动适配会按帧率调整分辨率，保留完整模型和粒子。</small>
+    <div class="quality-row"><label for="quality">画质</label><select id="quality"><option value="auto">动态平衡</option><option value="full">最高画质</option></select></div>
+    <small>动态平衡随负载调整清晰度，最高画质在部分手机上可能较慢。</small>
   </div>
 </div>
 <aside id="failure" role="alert" hidden><h2>打开跨年钟楼</h2><p>这个浏览器暂时无法绘制三维场景。请用支持 WebGL 2 的系统浏览器打开本页。</p><button onclick="location.reload()">重新加载</button></aside>
 
-<script defer src="./clock-OXIIAUD2.js" onerror="document.getElementById('failure').hidden=false;document.querySelector('#failure p').textContent='未能载入网页，请核对资源目录或网络后重新打开。'"></script></body><!-- Three.js
+<script defer src="./clock-YFHGLXSE.js" onerror="document.getElementById('loading').hidden=true;document.getElementById('failure').hidden=false;document.querySelector('#failure p').textContent='未能载入网页，请核对资源目录或网络后重新打开。'"></script></body><!-- Three.js
 The MIT License
 
 Copyright © 2010-2024 three.js authors
