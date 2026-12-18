@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="application-version" content="2027.0-campus.3"><meta name="theme-color" content="#111c2a"><meta name="description" content="和奶蛙、奶狗、奶豆、奶蛋、奶鼠一起敲响零点，点亮四方星宿。书书祝您新年快乐"><meta property="og:title" content="一响新岁 · 奶蛙的跨年钟楼"><meta property="og:description" content="亲手敲响零点，收下书书的星河祝福。"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>一响新岁 · 奶蛙的跨年钟楼</title><style>:root{color-scheme:dark;--ivory:#fff2d9;--gold:#f2c37e;--ink:#101a27;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="application-version" content="2027.0-verse.5"><meta name="theme-color" content="#111c2a"><meta name="description" content="和奶蛙、奶狗、奶豆、奶蛋、奶鼠一起敲响零点，点亮四方星宿。书书祝您新年快乐"><meta property="og:title" content="一响新岁 · 奶蛙的跨年钟楼"><meta property="og:description" content="亲手敲响零点，收下书书的星河祝福。"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>一响新岁 · 奶蛙的跨年钟楼</title><style>:root{color-scheme:dark;--ivory:#fff2d9;--gold:#f2c37e;--ink:#101a27;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
 #cut{position:absolute;inset:0;background:#101827;opacity:0;pointer-events:none}
 #reference-sheet{position:absolute;inset:0;display:grid;place-items:center;background:#efe9dd}
 #reference-sheet img{display:block;position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(76svh,96vw,calc(100svh - 142px));height:auto;object-fit:contain}
@@ -68,7 +68,7 @@ body[data-step=atlas] .controls{left:50%;right:auto;bottom:max(1.4svh,env(safe-a
 #collection button:not(:last-child):after{content:"";position:absolute;top:50%;left:calc(50% + 10px);height:1px;width:24px;background:#fff3d651}
 #collection button[aria-pressed=true]:before,#collection button:hover:before{background:#fff6cb;clip-path:polygon(50% 0%,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0% 50%,36% 36%);transform:scale(1.23)}
 #collection button[aria-pressed=true]{filter:drop-shadow(0 0 6px #ffba4c) drop-shadow(0 0 2px #ffd077)}
-#view.on-star:not(.drag){cursor:pointer}
+#view.near-comet:not(.drag),#view.on-star:not(.drag){cursor:pointer}
 /* A single text-free control replaces the four diamonds when all are lit. */
 body[data-step=wish] .controls{left:50%;right:auto;bottom:max(1.4svh,env(safe-area-inset-bottom));transform:translateX(-50%);width:auto}
 #advance{display:grid;place-items:center;color:#ffe1a3;background:transparent;border:none;width:108px;height:46px;padding:0;filter:drop-shadow(0 0 5px #ffb7528a)}
@@ -78,7 +78,8 @@ body[data-step=wish] .controls{left:50%;right:auto;bottom:max(1.4svh,env(safe-ar
 #advance:hover,#advance:focus-visible{color:#fff7de;filter:drop-shadow(0 0 8px #ffbc49)}
 #advance .down,body[data-step=wish] #advance :is(.next,.gather){display:none}
 body[data-step=wish] #advance .down{display:inline}
-body.ready #view:not(.drag){cursor:pointer}
+body[data-step=wish].ready #advance{color:#ffebb8;background:radial-gradient(ellipse at center,#100e28ba 3%,#0b0a2361 43%,transparent 71%);filter:drop-shadow(0 1px 2px #08051ad1)}
+body[data-step=wish].ready #view:not(.drag){cursor:pointer}
 body[data-step=wish] #view.drag{cursor:default}
 @media(max-height:500px){body:is([data-step=wish],[data-step=atlas]) .controls{bottom:env(safe-area-inset-bottom,0px)}}
 #subtitle span{display:inline-block;white-space:nowrap}
@@ -243,6 +244,40 @@ body.touring #experience:after{background:linear-gradient(#0c101e78,transparent 
   :is(#shop-stops,#bridge-stops){left:max(10px,calc(5px + env(safe-area-inset-left)));top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;border-radius:18px}
   :is(#shop-stops,#bridge-stops) button{width:100%;font-size:13px;min-height:36px;padding:4px 8px}
 }
+
+/* 星图 · 追星与拨动银河 */
+#sky-gems,#sky-touch,#sky-comet{position:absolute;pointer-events:none;z-index:1;color:#ffdc90}
+#sky-gems{top:max(23px,calc(env(safe-area-inset-top) + 7px));left:50%;width:150px;height:30px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:14px;filter:drop-shadow(0 1px 2px #050b20)}
+#sky-gems svg{position:absolute;inset:0;width:100%;opacity:.64}
+#sky-gems i{position:relative;border-radius:50%;width:11px;height:11px;border:1px solid #ffe0a491;background:radial-gradient(at 39% 31%,#c6e0ff 0%,#304d6c 18%,#111831 60%,#8c6a45 100%);box-shadow:0 0 0 2px #08173095}
+#sky-gems i.gilded{border-color:#fff0c5;background:radial-gradient(at 39% 31%,#fffff4 9%,#ffe08b 35%,#dd822a 68%,#fffbc4);box-shadow:0 0 5px #fc3,0 0 14px #f6971c;animation:gild-pearl .57s ease-out both}
+#sky-gems[data-rain=true] svg{opacity:1;filter:drop-shadow(0 0 4px #e49c45)}
+#sky-comet,#sky-touch{left:0;top:0;border-radius:50%;background:none;padding:0;will-change:transform;transform-origin:center}
+#sky-comet{width:64px;height:64px;border:none;filter:drop-shadow(0 0 5px #ffc854)}
+#sky-comet svg{width:100%;height:100%;animation:polestar 1.25s ease-in-out infinite}
+#sky-comet:before,#sky-touch:after,#sky-touch:before{content:"";position:absolute;border-radius:50%;inset:0;border:1px solid #ffe39e;text-shadow:0 0 8px #ffdc92;animation:sky-ring 1.34s cubic-bezier(.18,.44,.37,1) infinite}
+#sky-comet:before{inset:7px;animation-iteration-count:2}
+#sky-touch{width:84px;height:84px}
+#sky-touch:after{border-color:#7cf7e6;animation-delay:.35s}
+#sky-touch.demo{background:radial-gradient(circle,#fff5c4 0 1.5%,#ffd78388 3%,transparent 25%)}
+#sky-touch.demo:after,#sky-touch.demo:before{animation-iteration-count:1}
+body[data-step=atlas] #advance:not([hidden]) svg{animation:polestar 1.05s ease-in-out 2}
+body[data-step=atlas] #view{-webkit-touch-callout:none}
+body[data-step=atlas] #view.painting{cursor:crosshair}
+#sky-touch.demo{animation:ink-tip 1.55s ease-in-out both}
+@keyframes ink-tip{0%{opacity:0;translate:-14px 7px}30%{opacity:.85}72%{opacity:.72;translate:12px -6px}100%{opacity:0;translate:19px 4px}}
+@keyframes polestar{0%,100%{transform:scale(1)}51%{transform:scale(1.25);filter:drop-shadow(0 0 5px #fff3b5)}}
+@keyframes sky-ring{0%{opacity:0;transform:scale(.23)}23%{opacity:.85}100%{opacity:0;transform:scale(1.12)}}
+@keyframes gild-pearl{0%{transform:scale(.69)}36%{transform:scale(1.55);box-shadow:0 0 12px #fb3,0 0 25px #fb5}100%{transform:scale(1)}}
+@media(max-width:397px){#sky-gems{transform:translateX(-50%) scale(.84)}}
+@media(max-width:342px){#sky-gems{transform:translateX(-50%) scale(.74)}}
+@media(max-height:470px){#sky-gems{top:max(8px,calc(env(safe-area-inset-top) + 4px));transform:translateX(-50%) scale(.83)}}
+@media(prefers-reduced-motion:reduce){
+  #sky-comet:before,#sky-touch:before,#sky-touch:after,#sky-comet svg,#sky-gems i.gilded,body[data-step=atlas] #advance:not([hidden]) svg{animation:none}
+  #sky-comet:before,#sky-touch:before{opacity:.47}
+  #sky-touch:after{display:none}
+}
+
 
 #loading,#share-panel{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;color:#fff1d3}
 #loading{background:radial-gradient(ellipse at 53% 38%,#263555 0,#101d38 41%,#080f1f 89%);flex-direction:column;padding:22px;text-align:center}
@@ -730,6 +765,22 @@ body[data-ny=game] #experience:after{display:none}
 </div>
 <main id="experience">
   <canvas id="view" aria-label="三维钟楼和星空，可拖动环绕，双指缩放"></canvas>
+  <div id="sky-gems" hidden role="status" aria-live="polite" aria-label="轻点流星，集齐三颗唤来星瀑" data-caught="0" data-rain="false">
+    <svg aria-hidden="true" viewBox="0 0 150 30" fill="none" stroke="currentColor" stroke-width=".9">
+      <path d="M0 19q6 0 13-6c7-6 14-4 14 .2 0 4.2-7 3-4 .2M9 19c4 0 9-5 11-7m-2 7h12l5-4h8m64 0h8l5 4h12m-2-7c2 2 7 7 11 7m-14-5.6c3 2.8-4 4-4-.2 0-4.2 7-6.2 14-.2q7 6 13 6"/>
+      <path d="M50 15h50M55 15q20 14 40 0" opacity=".6"/>
+      <path d="m36 15 3-2.4 3 2.4-3 2.4Zm72 0 3-2.4 3 2.4-3 2.4ZM72 22l3 3.8 3-3.8" fill="currentColor"/>
+    </svg>
+    <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+  </div>
+  <button id="sky-comet" type="button" aria-label="接住流星" hidden>
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path fill="#fffdeb" d="M32 9Q33 30 53 32Q33 34 32 55Q31 34 11 32Q31 30 32 9Z"/>
+      <path fill="#ffe3a2" d="M20 20Q32 30 44 20Q34 32 44 44Q32 34 20 44Q30 32 20 20Z" opacity=".76"/>
+      <circle r="3" cx="32" cy="32" fill="white"/>
+    </svg>
+  </button>
+  <div id="sky-touch" hidden aria-hidden="true"></div>
   <div id="cut" aria-hidden="true"></div>
   <div id="reference-sheet" hidden><img id="reference-image" alt="用户指定的舞狮奶蛙原图，双手托狮，左脚抬起"></div>
   <div id="studio-tabs" role="group" aria-label="奶蛙造型与动作" hidden>
@@ -790,7 +841,7 @@ body[data-ny=game] #experience:after{display:none}
 </div>
 <aside id="failure" role="alert" hidden><h2>打开跨年钟楼</h2><p>这个浏览器暂时无法绘制三维场景。请用支持 WebGL 2 的系统浏览器打开本页。</p><button onclick="location.reload()">重新加载</button></aside>
 
-<script defer src="./clock-HVPQWYSK.js" onerror="document.getElementById('loading').hidden=true;document.getElementById('failure').hidden=false;document.querySelector('#failure p').textContent='未能载入网页，请核对资源目录或网络后重新打开。'"></script></body><!-- Three.js
+<script defer src="./clock-S2IIEA7T.js" onerror="document.getElementById('loading').hidden=true;document.getElementById('failure').hidden=false;document.querySelector('#failure p').textContent='未能载入网页，请核对资源目录或网络后重新打开。'"></script></body><!-- Three.js
 The MIT License
 
 Copyright © 2010-2024 three.js authors
