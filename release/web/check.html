@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="referrer" content="no-referrer">
-<meta name="application-channel" content="V007.1-diagnostic">
+<meta name="application-channel" content="V007.2-diagnostic">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a1428">
 <link rel="icon" href="data:,">
-<title>寄语线路检测 · 一响新岁 V007.1</title>
+<title>寄语线路检测 · 一响新岁 V007.2</title>
 <style>
 *{box-sizing:border-box}
 html{background:#091326;color:#f9eed6;font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color-scheme:dark}
@@ -66,7 +66,7 @@ a span{font:19px Georgia,serif;vertical-align:-1px}
  <g><use href="#spark" x="77" y="51"/><use href="#spark" x="270" y="30"/><use href="#spark" x="306" y="83"/><use href="#spark" x="131" y="25"/><use href="#spark" x="52" y="81"/></g>
  <path stroke="#d6ecff" stroke-width="2.6" stroke-dasharray=".1 20 0.1 23 0.1 14" d="M38 42 100 19 142 50M222 23 288 60 342 42M78 86 136 71"/>
 </svg>
-<p class="kicker">一响新岁　·　V007.1</p>
+<p class="kicker">一响新岁　·　V007.2</p>
 <h1>寄语线路检测</h1>
 </header>
 <section aria-label="检测结果">
@@ -110,7 +110,7 @@ function finish(){
   var device=/MicroMessenger/i.test(ua)?'微信':/\bQQ\//i.test(ua)?'QQ':'浏览器';
   var now=new Date(),stamp=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
   note.textContent=stamp+' · '+device+' · 请注明使用了 Wi-Fi 还是移动数据';
-  report=['一响新岁 V007.1 · '+device+' '+stamp,'A 原线路 '+results[0].line,'B 备用线路 '+results[1].line,verdict].join('\n');
+  report=['一响新岁 V007.2 · '+device+' '+stamp,'A 原线路 '+results[0].line,'B 备用线路 '+results[1].line,verdict].join('\n');
   run.textContent='重新检测';run.disabled=false;run.className='sub';copy.hidden=false;
 }
 function probe(i){

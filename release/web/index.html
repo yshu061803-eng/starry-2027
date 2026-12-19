@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://starry-2027-post.yshu0-61803.workers.dev/post/ https://starry-2027-post-v071.netlify.app/post/; worker-src 'self' blob:; base-uri 'none'; form-action 'none'"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="robots" content="noindex,nofollow"><meta name="application-channel" content="release"><meta name="application-revision" content="V007.1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="application-version" content="2027.0-post.7.1"><meta name="theme-color" content="#111c2a"><meta name="description" content="和奶蛙、奶狗、奶豆、奶蛋、奶鼠一起敲响零点，点亮四方星宿。书书祝您新年快乐"><meta property="og:title" content="一响新岁 · 奶蛙的跨年钟楼"><meta property="og:description" content="亲手敲响零点，收下书书的星河祝福。"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>一响新岁 · 奶蛙的跨年钟楼</title><style>:root{color-scheme:dark;--ivory:#fff2d9;--gold:#f2c37e;--ink:#101a27;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://starry-2027-post.yshu0-61803.workers.dev/post/ https://starry-2027-post-v071.netlify.app/post/; worker-src 'self' blob:; base-uri 'none'; form-action 'none'"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="robots" content="noindex,nofollow"><meta name="application-channel" content="release"><meta name="application-revision" content="V007.2"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="application-version" content="2027.0-post.7.2"><meta name="theme-color" content="#111c2a"><meta name="description" content="和奶蛙、奶狗、奶豆、奶蛋、奶鼠一起敲响零点，点亮四方星宿。书书祝您新年快乐"><meta property="og:title" content="一响新岁 · 奶蛙的跨年钟楼"><meta property="og:description" content="亲手敲响零点，收下书书的星河祝福。"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>一响新岁 · 奶蛙的跨年钟楼</title><style>:root{color-scheme:dark;--ivory:#fff2d9;--gold:#f2c37e;--ink:#101a27;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
 #cut{position:absolute;inset:0;background:#101827;opacity:0;pointer-events:none}
 #reference-sheet{position:absolute;inset:0;display:grid;place-items:center;background:#efe9dd}
 #reference-note{max-width:85%;color:#703b2b;text-align:center;line-height:1.8;font-size:15px}
@@ -813,7 +813,7 @@ body[data-ny=game] #experience:after{display:none}
 #post .po-letter{width:100%;border-radius:3px;background:linear-gradient(151deg,#fffbeb,#fff0cb);padding:16px 18px 12px;margin-bottom:13px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:left;border:1px solid #d8a563;box-shadow:0 3px 6px #74360f29,inset 0 0 0 3px #fff2ce,inset 0 0 0 4px #ce93522b;overflow-wrap:anywhere;line-break:anywhere;white-space:normal}
 #post button.po-letter:active{filter:none;background:#fff8e4;box-shadow:inset 0 0 0 1px #ad4933}
 #post .po-lead b,#post .po-author{font:normal 17px/1.45 var(--po-serif);color:#882e21;overflow-wrap:anywhere}
-#post .po-words{color:#42291c;white-space:pre-wrap;font:normal clamp(18px,3.5vmin,22px)/1.65 var(--po-serif);letter-spacing:.045em}
+#post .po-words{color:#42291c;white-space:pre-wrap;line-break:strict;overflow-wrap:anywhere;font:normal clamp(18px,3.5vmin,22px)/1.65 var(--po-serif);letter-spacing:.045em}
 #post .po-author{display:flex;align-items:center;justify-content:flex-end;gap:9px;text-align:right}
 #post .po-author span{min-width:0;white-space:normal}
 #post .po-seal{background:#a83921;color:#fff2ca;border:1px solid #a83921;box-shadow:inset 0 0 0 1px #fac991;transform:rotate(-7deg);font:14px var(--po-serif);width:21px;height:23px;display:inline-grid;place-items:center;border-radius:3px;flex-shrink:0}
@@ -841,7 +841,10 @@ body[data-ny=game] #experience:after{display:none}
 #post label span{float:right;font-weight:400;font-size:13px;color:#7a5841}
 #post label span.over{color:#a12917;font-weight:600}
 #post label input,#post label textarea{margin-top:6px;display:block;font-weight:400;line-height:1.35}
-#post label textarea{min-height:clamp(92px,15vh,170px);font:19px/1.6 var(--po-serif)}
+#post label textarea{min-height:clamp(92px,15vh,170px);font:19px/1.6 var(--po-serif);line-break:strict;overflow-wrap:anywhere}
+/* Give long wishes the space above the signature while the keyboard is closed. */
+#post:not(.po-short):not(.po-key) .po-body-field{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(96px,1fr);row-gap:6px;flex:1 0 auto;max-height:290px}
+#post:not(.po-short):not(.po-key) .po-body-field textarea{grid-column:1/-1;margin:0;min-height:0;height:100%;font-size:18px;line-height:1.52}
 #post .po-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fcebcaf0;padding:8px 9px;box-shadow:0 -2px 12px #9b5a2621;border:1px solid #bf803e4d;border-radius:6px}
 #post .po-footer p{font-size:13px;color:#6a422c}#post .po-footer button{padding:10px 14px;flex-shrink:0}
 #post #post-status{position:relative;flex-shrink:0;z-index:1;text-align:center;background:#244946;color:#fff2cf;border-radius:5px;font-size:14px;padding:7px;margin:5px 0 0;box-shadow:0 2px 7px #4f170f30}
@@ -1373,7 +1376,7 @@ body.incoming #experience>header,body.incoming #experience>.controls,body.incomi
     var id=code||flag;
     box.hidden=true;
     alert.querySelector('p').textContent=reason||advice[id]||advice.FRAME;
-    by('failure-code').textContent='V007.1 · '+id;
+    by('failure-code').textContent='V007.2 · '+id;
     alert.hidden=false;
     doc.body.classList.add('boot-failed');
     alert.querySelector('button').focus();
@@ -1436,7 +1439,7 @@ body.incoming #experience>header,body.incoming #experience>.controls,body.incomi
   step('SCRIPT','正在载入钟楼主程序','第 1 步 · 打开跨年广场');
 })();
 </script>
-<script defer src="./clock-2GVWTU2I.js" onerror="window.bootClock.retryScript(this)"></script></body><!-- Three.js
+<script defer src="./clock-67GR9A92.js" onerror="window.bootClock.retryScript(this)"></script></body><!-- Three.js
 The MIT License
 
 Copyright © 2010-2024 three.js authors

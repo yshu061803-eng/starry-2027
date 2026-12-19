@@ -29,12 +29,15 @@ assert(!fs.lstatSync(root).isSymbolicLink());
 assert.deepEqual(fs.readdirSync(root).sort(),['manifest.json','signature.bin','web']);
 const input=path.join(root,'web');
 const names=Object.keys(current.files).sort();
-// V007.1 keeps the last V006 script for phones with a cached entry page.
+// Let cached V006 and V007.1 pages load the pinned scripts they reference.
 const legacy='clock-9I62VFRC.js';
 const hasLegacy=current.version>=7 && names.includes(legacy);
-const programs=names.filter(n=>/^clock-[A-Z0-9]{8}\.js$/.test(n) && !(hasLegacy && n===legacy));
+const prior='clock-2GVWTU2I.js';
+const hasPrior=current.version>=8 && names.includes(prior);
+const programs=names.filter(n=>/^clock-[A-Z0-9]{8}\.js$/.test(n) && !(hasLegacy && n===legacy) && !(hasPrior && n===prior));
 assert(names.includes('index.html') && programs.length===1);
 if (current.version===7) assert(hasLegacy && names.includes('check.html') && names.length===22);
+if (current.version===8) assert(hasLegacy && hasPrior && names.includes('check.html') && names.length===23);
 if (current.version<7) assert(!names.includes('check.html'));
 assert(names.length<=256);
 for(const dir of [input,path.join(input,'assets')]) assert(fs.lstatSync(dir).isDirectory());
@@ -54,6 +57,15 @@ if (hasLegacy) {
   const html=served.get('index.html').toString('utf8');
   assert(!html.includes(legacy) && html.includes('src="./'+programs[0]+'"'),'Invalid application entry');
   assert(html.includes('name="application-channel" content="release"'));
+  if (hasPrior) {
+    assert.equal(digest(served.get(prior)),'2d0cb0b97abc3b723f5fe4d2a1f093501dde65ada0f3d3d7e79a48105c10220d');
+    assert(!html.includes(prior),'Previous script must not load on the updated page');
+  }
+  if (current.version===8) {
+    assert(html.includes('name="application-revision" content="V007.2"'));
+    assert(html.includes('name="application-version" content="2027.0-post.7.2"'));
+    assert(served.get('check.html').toString('utf8').includes('content="V007.2-diagnostic"'));
+  }
   if (current.version===7) {
     assert(html.includes('name="application-revision" content="V007.1"'));
     assert(served.get('check.html').toString('utf8').includes('content="V007.1-diagnostic"'));
