@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://starry-2027-post.yshu0-61803.workers.dev/post/receipt https://starry-2027-post-v071.netlify.app/post/receipt; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="referrer" content="no-referrer">
+<meta name="application-channel" content="V007.1-diagnostic">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a1428">
+<link rel="icon" href="data:,">
+<title>寄语线路检测 · 一响新岁 V007.1</title>
+<style>
+*{box-sizing:border-box}
+html{background:#091326;color:#f9eed6;font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color-scheme:dark}
+body{margin:0;padding:18px 15px;padding:max(16px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));min-height:100vh;min-height:100svh;display:flex;background:radial-gradient(ellipse 68% 43% at 50% 14%,#264568 0,transparent 96%),radial-gradient(ellipse 90% 48% at 93% 104%,#3e2631,transparent 95%),#091326;-webkit-text-size-adjust:100%}
+main{max-width:434px;width:100%;margin:auto;text-align:center}
+p,h1,h2{margin:0}
+header{position:relative}
+.sky{width:100%;height:108px;display:block;color:#f5cf95}
+.kicker{font:600 12px/1.6 system-ui,sans-serif;letter-spacing:.18em;color:#ebcc9d}
+h1,h2,.title{font-family:"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif;font-weight:500}
+h1{letter-spacing:.1em;font-size:30px;margin:5px 0 16px;text-indent:.1em}
+section{padding:5px 18px 17px;background:linear-gradient(141deg,#1c314edb,#101e36f2 78%);border:1px solid #ceb07c75;border-radius:21px;box-shadow:0 16px 50px #02091340,inset 0 1px #e7c68915}
+.route{display:flex;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid #bed9f020;text-align:left}
+.icon{width:35px;height:35px;flex:none;display:grid;place-items:center;border:1px solid #eac08670;border-radius:50%;font:italic 19px Georgia,serif;color:#f6d294;background:#d9b67f0b}
+h2{font-size:18px;letter-spacing:.08em}
+small{display:block;font:12px/1.45 system-ui,sans-serif;letter-spacing:.04em;color:#b1c3db}
+.result{margin-left:auto;text-align:right;font-size:14px;font-weight:600;white-space:nowrap;color:#d2dbea}
+.result[data-state=ok]{color:#8de9c9}
+.result[data-state=error]{color:#ffb19d}
+.result[data-state=wait]{color:#ffdb9c}
+.result small{letter-spacing:0;font-weight:400;margin-top:1px}
+#outcome{font-size:17px;font-weight:600;color:#ffe2ad;margin:15px 0 4px}
+#detail,.note{font-size:13px;line-height:1.65;color:#cee0ec;text-wrap:pretty}
+#detail{min-height:3.3em}
+.actions{display:flex;gap:10px;margin-top:15px}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{line-height:1.5;font-family:inherit;font-weight:600;font-size:16px;border-radius:12px;min-height:48px;border:1px solid #f0c587;flex:1;background:linear-gradient(106deg,#fbe4b5,#efbd78);color:#502813;cursor:pointer;letter-spacing:.06em}
+button:disabled{opacity:.76;cursor:progress}
+button.sub{color:#f7d599;background:#182941;border-color:#c7ab7c90;font-weight:500}
+button:active{transform:scale(.98)}
+#manual{width:100%;margin:9px 0 0;background:#0c1628;color:#e1e8f2;border:1px solid #b1c3db66;border-radius:5px;padding:6px;font:14px/1.5 system-ui;resize:vertical}
+.note{margin:17px auto 3px;color:#afc3de;font-size:12px}
+a{display:inline-block;padding:10px 12px;color:#e9cb9a;text-decoration:none;letter-spacing:.08em;font-size:14px}
+a span{font:19px Georgia,serif;vertical-align:-1px}
+@media(max-height:710px){.sky{height:73px}h1{font-size:26px;margin:0 0 10px}.route{padding:12px 0}.note{margin-top:12px}}
+@media(max-width:352px),(max-height:600px){.sky{height:55px}section{padding:3px 13px 13px}.icon{width:30px;height:30px}.route{gap:7px;padding:10px 0}h2{font-size:16px}#outcome{margin:12px 0 4px;font-size:16px}.actions{gap:7px;margin-top:10px}button{font-size:15px;min-height:44px}}
+@media(min-width:640px) and (max-height:500px){main{max-width:770px;display:grid;grid-template-columns:36% 1fr;align-items:center;column-gap:18px}header{align-self:end}h1{margin-bottom:6px}section{grid-column:2;grid-row:1/3}footer{align-self:start}.note{margin-top:3px}.sky{height:80px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg class="sky" viewBox="0 0 380 108" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <defs>
+  <linearGradient id="mist"><stop stop-color="#7ad5ed" stop-opacity="0"/><stop offset=".42" stop-color="#b5dff6"/><stop offset=".6" stop-color="#ffdaa5"/><stop offset="1" stop-color="#ffbe87" stop-opacity="0"/></linearGradient>
+  <path id="spark" fill="currentColor" stroke="none" d="M0-5Q.4-.4 4 0Q.4.3 0 5Q-.3.4-4 0Q-.3-.4 0-5"/>
+ </defs>
+ <path d="M3 56Q57 32 133 73T379 30M4 97Q109 16 234 66T381 79" stroke="url(#mist)" opacity=".55"/>
+ <path d="M0 100Q125 22 233 70T380 84" stroke="url(#mist)" stroke-dasharray="1 5" opacity=".85"/>
+ <path stroke="none" fill="#ffd797" d="M204 18a25 25 0 0 0-39 30a22 22 0 0 1 39-30Z"/>
+ <path d="M190 19v10m-3-4h6m-41 17q14 7 38-14 24 21 38 14-8 8-38 8t-38-8Zm11 6 5 6h44l5-6m-47 6v19m40-19v19m-36-18v17m32-17v17M139 69q14 10 31-1M210 68q17 11 31 1-10 13-51 13t-51-13M163 81v13m4-13v13m46-13v13m4-13v13m-38-12v12m22-12v12m-52 0h82m-93 3h104" stroke-width="1.4"/>
+ <circle cx="190" cy="64" r="8"/><path d="M190 59v5l4 2m-39 13v5m70-5v5"/><path stroke="none" fill="#ffac73" d="M152 86q3-8 6 0v5h-6zm70 0q3-8 6 0v5h-6z"/>
+ <g><use href="#spark" x="77" y="51"/><use href="#spark" x="270" y="30"/><use href="#spark" x="306" y="83"/><use href="#spark" x="131" y="25"/><use href="#spark" x="52" y="81"/></g>
+ <path stroke="#d6ecff" stroke-width="2.6" stroke-dasharray=".1 20 0.1 23 0.1 14" d="M38 42 100 19 142 50M222 23 288 60 342 42M78 86 136 71"/>
+</svg>
+<p class="kicker">一响新岁　·　V007.1</p>
+<h1>寄语线路检测</h1>
+</header>
+<section aria-label="检测结果">
+<div class="route"><span class="icon">A</span><div><h2>原线路</h2><small>Cloudflare</small></div><div class="result" id="direct">待检测</div></div>
+<div class="route"><span class="icon">B</span><div><h2>备用线路</h2><small>Netlify</small></div><div class="result" id="reserve">待检测</div></div>
+<div aria-live="polite" aria-atomic="true">
+ <p id="outcome">这台手机能连上寄语墙吗？</p>
+ <p id="detail">点击后同时检测两条线路，约需 10 秒。<br>只查随机回执，不会发布寄语。</p>
+</div>
+<div class="actions"><button type="button" id="run">开始检测</button><button type="button" id="copy" hidden>复制结果</button></div>
+<textarea id="manual" rows="4" aria-label="长按复制检测结果" readonly hidden></textarea>
+<noscript>当前浏览器不支持脚本，请换用系统浏览器。</noscript>
+</section>
+<footer><p class="note" id="note">结果只显示在本机，可截图发给邀请你的朋友。</p>
+<a href="./" rel="noreferrer">进入跨年广场 <span aria-hidden="true">→</span></a></footer>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var run=$('run'),copy=$('copy'),manual=$('manual'),note=$('note'),results,report='';
+var targets=['https://starry-2027-post.yshu0-61803.workers.dev/post/receipt','https://starry-2027-post-v071.netlify.app/post/receipt'];
+function paint(i,state,label,extra) {
+  var e=$(i?'reserve':'direct');
+  e.setAttribute('data-state',state);e.textContent=label;
+  if(extra){var sub=document.createElement('small');sub.textContent=extra;e.appendChild(sub)}
+}
+function randomProbe(){
+  var bytes=new Uint8Array(16),key='';
+  window.crypto.getRandomValues(bytes);
+  for(var i=0;i<bytes.length;i++)key+=('0'+bytes[i].toString(16)).slice(-2);
+  return key;
+}
+function finish(){
+  if(!results[0]||!results[1])return;
+  var a=results[0].ok,b=results[1].ok;
+  var verdict=a?(b?'两条线路都能连通':'原线路可用'):(b?'备用线路可以连通':'两条线路暂未连通');
+  $('outcome').textContent=verdict;
+  $('detail').textContent=(a||b?'请截图或复制结果发给朋友。':'请保留这次结果。')+'方便的话，换用 Wi-Fi 或移动数据再测一次。';
+  var ua=navigator.userAgent;
+  var device=/MicroMessenger/i.test(ua)?'微信':/\bQQ\//i.test(ua)?'QQ':'浏览器';
+  var now=new Date(),stamp=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+  note.textContent=stamp+' · '+device+' · 请注明使用了 Wi-Fi 还是移动数据';
+  report=['一响新岁 V007.1 · '+device+' '+stamp,'A 原线路 '+results[0].line,'B 备用线路 '+results[1].line,verdict].join('\n');
+  run.textContent='重新检测';run.disabled=false;run.className='sub';copy.hidden=false;
+}
+function probe(i){
+  var ac=typeof AbortController==='function'?new AbortController():null;
+  var start=Date.now(),done=false,timer;
+  paint(i,'wait','检测中…');
+  function end(ok,label,code){
+    if(done)return;
+    done=true;clearTimeout(timer);
+    var ms=Math.max(0,Date.now()-start)+' ms';
+    var extra=code?code+' · '+ms:ms;
+    paint(i,ok?'ok':'error',label,extra);
+    results[i]={ok:ok,line:label+' '+extra};
+    finish();
+  }
+  timer=setTimeout(function(){end(false,'连接超时','T');if(ac)ac.abort()},9500);
+  try{
+    fetch(targets[i],{method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',
+      headers:{'Content-Type':'application/json','X-Starry-Post':'6'},body:JSON.stringify({key:randomProbe()}),signal:ac?ac.signal:undefined})
+    .then(function(r){
+      if(!r.ok)return end(false,i&&(r.status===502||r.status===504)?'转接未通':'服务异常',String(r.status));
+      if(!(r.headers.get('content-type')||'').match(/^application\/json/i))return end(false,'响应异常','F');
+      return r.json().then(function(data){
+        if(!data||data.exists!==false)return end(false,'回执异常','R');
+        end(true,'已连通','');
+      },function(){end(false,'响应异常','F')});
+    }).catch(function(){end(false,navigator.onLine===false?'设备离线':'请求未通',navigator.onLine===false?'O':'N')});
+  }catch(e){end(false,'浏览器受限','B')}
+}
+run.onclick=function(){
+  if(run.disabled)return;
+  run.disabled=true;run.textContent='检测中…';copy.hidden=true;copy.textContent='复制结果';manual.hidden=true;manual.value='';
+  $('outcome').textContent='正在核对两条线路';
+  $('detail').textContent='两条线路都会向同一座寄语阁查询。请停留在此页，等待两项结果。';
+  note.textContent='检测结果只显示在本机。';
+  results=[];report='';probe(0);probe(1);
+};
+function fallback(){
+  manual.hidden=false;manual.value=report;manual.focus();manual.select();manual.setSelectionRange(0,report.length);
+  try{if(document.execCommand('copy')){copy.textContent='已复制';manual.hidden=true;return}}catch(e){}
+  copy.textContent='长按下方复制';
+}
+copy.onclick=function(){
+  var value=report;
+  if(!value)return;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(function(){if(report===value)copy.textContent='已复制'},function(){if(report===value)fallback()});return;
+    }
+  }catch(e){}
+  fallback();
+};
+})();
+</script>
+</body>
+</html>

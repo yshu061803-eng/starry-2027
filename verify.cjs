@@ -29,7 +29,13 @@ assert(!fs.lstatSync(root).isSymbolicLink());
 assert.deepEqual(fs.readdirSync(root).sort(),['manifest.json','signature.bin','web']);
 const input=path.join(root,'web');
 const names=Object.keys(current.files).sort();
-assert(names.includes('index.html') && names.filter(n=>/^clock-[A-Z0-9]{8}\.js$/.test(n)).length===1);
+// V007.1 keeps the last V006 script for phones with a cached entry page.
+const legacy='clock-9I62VFRC.js';
+const hasLegacy=current.version>=7 && names.includes(legacy);
+const programs=names.filter(n=>/^clock-[A-Z0-9]{8}\.js$/.test(n) && !(hasLegacy && n===legacy));
+assert(names.includes('index.html') && programs.length===1);
+if (current.version===7) assert(hasLegacy && names.includes('check.html') && names.length===22);
+if (current.version<7) assert(!names.includes('check.html'));
 assert(names.length<=256);
 for(const dir of [input,path.join(input,'assets')]) assert(fs.lstatSync(dir).isDirectory());
 const files=fs.readdirSync(input).flatMap(n=>n==='assets'?fs.readdirSync(path.join(input,n)).map(a=>'assets/'+a):[n]);
@@ -37,11 +43,21 @@ assert.deepEqual(files.sort(),names);
 const served = new Map();
 let limit = 128*1024*1024;
 for (const n of names) {
-  assert(/^(?:index\.html|clock-[A-Z0-9]{8}\.js|assets\/[a-z0-9-]+-[A-Z0-9]{8}\.(?:webp|png|glb))$/.test(n));
+  assert(/^(?:index\.html|check\.html|clock-[A-Z0-9]{8}\.js|assets\/[a-z0-9-]+-[A-Z0-9]{8}\.(?:webp|png|glb))$/.test(n));
   const data=file(path.join(input,n),Math.min(limit,64*1024*1024));
   assert.equal(digest(data),current.files[n],'Modified file '+n);
   limit-=data.length;
   served.set(n,data);
+}
+if (hasLegacy) {
+  assert.equal(digest(served.get(legacy)),'ad6b28db886896a5507702d30cb82d6d34a741db707b35131d64a89c02ba4bd1');
+  const html=served.get('index.html').toString('utf8');
+  assert(!html.includes(legacy) && html.includes('src="./'+programs[0]+'"'),'Invalid application entry');
+  assert(html.includes('name="application-channel" content="release"'));
+  if (current.version===7) {
+    assert(html.includes('name="application-revision" content="V007.1"'));
+    assert(served.get('check.html').toString('utf8').includes('content="V007.1-diagnostic"'));
+  }
 }
 // Anchor the history at the original signed version. A rerun of an older
 // workflow cannot republish a previously active version over a later one.

@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="application-version" content="2027.0-post.6"><meta name="theme-color" content="#111c2a"><meta name="description" content="和奶蛙、奶狗、奶豆、奶蛋、奶鼠一起敲响零点，点亮四方星宿。书书祝您新年快乐"><meta property="og:title" content="一响新岁 · 奶蛙的跨年钟楼"><meta property="og:description" content="亲手敲响零点，收下书书的星河祝福。"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>一响新岁 · 奶蛙的跨年钟楼</title><style>:root{color-scheme:dark;--ivory:#fff2d9;--gold:#f2c37e;--ink:#101a27;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://starry-2027-post.yshu0-61803.workers.dev/post/ https://starry-2027-post-v071.netlify.app/post/; worker-src 'self' blob:; base-uri 'none'; form-action 'none'"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="robots" content="noindex,nofollow"><meta name="application-channel" content="release"><meta name="application-revision" content="V007.1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="application-version" content="2027.0-post.7.1"><meta name="theme-color" content="#111c2a"><meta name="description" content="和奶蛙、奶狗、奶豆、奶蛋、奶鼠一起敲响零点，点亮四方星宿。书书祝您新年快乐"><meta property="og:title" content="一响新岁 · 奶蛙的跨年钟楼"><meta property="og:description" content="亲手敲响零点，收下书书的星河祝福。"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>一响新岁 · 奶蛙的跨年钟楼</title><style>:root{color-scheme:dark;--ivory:#fff2d9;--gold:#f2c37e;--ink:#101a27;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
 #cut{position:absolute;inset:0;background:#101827;opacity:0;pointer-events:none}
 #reference-sheet{position:absolute;inset:0;display:grid;place-items:center;background:#efe9dd}
-#reference-sheet img{display:block;position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(76svh,96vw,calc(100svh - 142px));height:auto;object-fit:contain}
+#reference-note{max-width:85%;color:#703b2b;text-align:center;line-height:1.8;font-size:15px}
+#reference-sheet img:not([hidden]){display:block;position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(76svh,96vw,calc(100svh - 142px));height:auto;object-fit:contain}
 #studio-tabs{position:absolute;z-index:3;top:max(20px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;border:1px solid #bcac96;border-radius:22px;background:#f7f1e5}
 #studio-tabs button{border:0;border-radius:20px;background:transparent;color:#65574e;font:14px/1.4 system-ui;padding:8px 18px;white-space:nowrap}
 #studio-tabs button[aria-pressed=true]{background:#753a2d;color:#fff3df}
@@ -285,10 +286,7 @@ body[data-step=atlas] #view.painting{cursor:crosshair}
 .boot-title{font-size:clamp(32px,8vw,58px);letter-spacing:.2em;text-indent:.2em;margin:7px auto 18px}
 .boot-stars{color:#ffc787;text-shadow:0 0 16px #ffbb56}
 #loading-text{color:#f6dcb2;font-size:14px;letter-spacing:.15em}
-.boot-line{margin:21px 0;width:min(11rem,60vw);height:2px;overflow:hidden;background:#fce4b128}
-.boot-line:after{content:"";display:block;background:linear-gradient(90deg,transparent,#ffdda0,transparent);width:80%;height:100%;animation:glow-stage 1.6s infinite ease-in-out}
-@keyframes glow-stage{from{transform:translateX(-100%)}to{transform:translateX(130%)}}
-@media(prefers-reduced-motion:reduce){.boot-line:after{animation:none;margin:auto}}
+
 #share-panel{background:#061127aa;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .send-card,#failure{color:#ffeed6;padding:24px;border:1px solid #f9cc8882;border-radius:14px;box-shadow:0 18px 80px #030712aa;background:linear-gradient(150deg,#2c3851,#111d32 80%);max-width:390px}
 .send-card{position:relative;box-sizing:border-box;width:100%;max-height:100%;overflow-y:auto;overscroll-behavior:contain}
@@ -306,6 +304,21 @@ body[data-step=atlas] #view.painting{cursor:crosshair}
 .send-card small{display:block;color:#dbd4c5;font-size:13px;margin-top:10px}
 #failure{z-index:10;max-height:85vh;overflow:auto;top:6%;bottom:6%;height:fit-content}
 @media(max-height:460px){.send-card{padding:14px 20px}.quality-row{margin-top:10px;padding-top:8px}#share-title{font-size:20px;margin-bottom:4px}.send-actions{margin-top:8px}}
+.boot-line{display:flex;gap:5px;width:min(15rem,66vw);margin:18px 0 12px}
+.boot-line i{flex:1;height:2px;background:#fce4b126;border-radius:2px}
+#loading[data-stage] i:first-child,#loading[data-stage=MODELS] i:nth-child(2),#loading[data-stage=TOWN] i:nth-child(-n+3),#loading[data-stage=FRAME] i{background:#ffcf8b;box-shadow:0 0 7px #efab51aa}
+#loading-note,#failure-code{font-size:12px;letter-spacing:.07em;color:#ddc9aa;font-variant-numeric:tabular-nums}
+#failure-code{display:block;margin:0 0 12px}
+#boot-retry,#arrivals{pointer-events:auto;appearance:none;border:1px solid #ddb16c80;background:#0e1a30d9;color:#ffe0a5;border-radius:25px;padding:6px 13px;font:12px/1.4 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.04em;margin-top:10px;text-align:left;min-height:32px}
+#arrivals:disabled{opacity:1;pointer-events:none;color:#eedfc7}
+#arrivals.again:before,#arrivals:disabled:before{content:"✦";color:#ffc279;padding-right:6px}
+#arrivals.again{border-color:#ffd99a;min-height:36px}
+#boot-retry{margin-top:18px;min-height:42px;padding-inline:22px}
+body.lighting #arrivals,body:not([data-step=yard]) #arrivals,body[data-ny=festival] #arrivals,body.boot-failed #experience{visibility:hidden}
+#ny-arrivals:not([hidden]){display:flex;gap:10px;align-items:center;margin:10px auto;padding:9px 11px;font-size:12px;line-height:1.62;color:#ffebc6;background:#0b162dc9;text-align:left;border:1px solid #ffce843d;border-radius:9px;font-variant-numeric:tabular-nums}
+#ny-arrivals span{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-line}
+#ny-arrivals button{flex:none;min-height:40px;font-size:13px;font-weight:600;padding:6px 10px;border:1px solid #ffdfa5;border-radius:8px;background:linear-gradient(#ffe0a6,#e6b36c);color:#4a250f}
+@media(max-height:500px){#arrivals{margin-top:3px;min-height:27px;font-size:11px;padding:4px 10px}}
 
 /* Hand-stamped invitations echo the copper fittings on the clock. */
 #album{position:relative;color:#fcda91;border-color:#e8af6e9c;background:linear-gradient(125deg,#682a2cf0,#41171bc9)}
@@ -807,6 +820,8 @@ body[data-ny=game] #experience:after{display:none}
 #post .po-meta{border-top:1px dashed #b571433b;padding-top:7px;color:#76553d;font-size:12px;line-height:1.3;letter-spacing:0}
 #post .po-meta span{color:#8c391f}#post .po-choice{flex-shrink:0;color:#903423;background:#f7d697;border:1px solid #db995c;border-radius:2px;font-size:12px;padding:1px 5px}
 #post .po-center{margin:auto;display:flex;flex-direction:column;text-align:center;align-items:center;justify-content:center;gap:14px;min-height:100%;padding:20px 9px;position:relative}
+#post .po-reconnect{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+#post .po-reconnect .po-cta,#post .po-reconnect a.po-alt{font-size:15px;line-height:1.4;flex:none;padding:10px 14px;text-decoration:none;display:inline-flex;align-items:center}
 #post .po-center .po-seal{width:40px;height:44px;font-size:24px}
 #post .po-center .po-packet{position:relative;display:grid;place-items:center;width:119px;height:80px;border-radius:6px;transform:rotate(-5deg);margin-bottom:15px;background:linear-gradient(148deg,transparent 49.2%,#fecc7d 50%,#ba452c 51%) left/50.1% 100% no-repeat,linear-gradient(-148deg,transparent 49.2%,#fecc7d 50%,#a63121 51%) right/50.1% 100% no-repeat,linear-gradient(160deg,#ad442c,#741e1a);box-shadow:0 11px 22px #7e2d1433,inset 0 0 0 3px #9d3221,inset 0 0 0 4px #f1ba6c}
 #post .po-center .po-packet:before{content:"";position:absolute;left:0;right:0;top:0;height:56%;clip-path:polygon(0 0,100% 0,97% 13%,53% 97%,47% 97%,3% 13%);background:linear-gradient(0deg,#b64124,#e86a3d);border-top:1px solid #ffdf7b}
@@ -953,6 +968,29 @@ body.post-open #experience>header,body.post-open #experience>.heading,body.post-
 #post.po-compact .po-fields label span{grid-row:2;grid-column:1}
 #post.po-compact .po-fields label :is(input,textarea){grid-column:2;grid-row:1/3}
 #post.po-compact .po-fields{scroll-padding-block:1px;scrollbar-width:thin}
+/* Preview the exact, normalized public letter before publishing it. */
+#post .po-review{margin:auto 0;flex:none;padding:8px 4px 12px}
+#post .po-review .po-letter{border:1px solid #bd8f57;overflow-wrap:anywhere;padding:clamp(16px,4vmin,24px);gap:15px}
+#post .po-review h3:focus{outline:none}
+#post .po-review .po-words{min-height:3.3em}
+#post .po-review .po-warning{border-left:2px solid #af4724;padding:0 0 0 10px;font-size:14px;color:#742e1c;line-height:1.65}
+#post .po-review .po-actions{margin-top:18px}
+#post .po-review button{font-size:16px;min-height:46px;padding:9px 8px}
+#post-confirm{flex:1.45}
+#post.po-short .po-review{padding:4px}
+#post.po-short .po-review .po-letter{gap:6px;margin-bottom:8px;padding:10px 12px}
+#post.po-short .po-review .po-words{min-height:1.4em}
+#post.po-short .po-review .po-warning{font-size:13px;line-height:1.5}
+#post.po-short .po-review .po-actions{margin-top:9px}
+#post.po-short .po-review button{font-size:14px;min-height:40px;padding:6px 5px}
+@media(min-width:540px) and (max-height:490px){
+  #post.po-short .po-review{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4px 15px}
+  #post.po-short .po-review h3{grid-column:2;grid-row:1;font-size:19px;margin:0}
+  #post.po-short .po-review .po-letter{grid-column:1;grid-row:1/4;min-width:0;margin:0}
+}
+#plain-invitation{display:block;margin-top:12px;background:#f8d59e!important;color:#492910!important;border:1px solid #ffebc9;border-radius:6px;min-height:44px;padding:8px 14px}
+body>#plain-invitation{position:fixed;z-index:20;top:24%;left:50%;transform:translateX(-50%);white-space:nowrap}
+#failure:not([hidden]):has(#plain-invitation){max-height:90%;overflow-y:auto;top:5%}
 
 /* 一笺春信 */
 #mail-view{position:fixed;inset:0;z-index:83;isolation:isolate;color:#ffe6b2;display:grid;grid-template-rows:auto minmax(0,1fr);padding:max(10px,env(safe-area-inset-top)) max(13px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(13px,env(safe-area-inset-left));background:transparent;overflow:hidden;touch-action:pan-y;--mv-hand:"STXingkai","华文行楷","Kaiti SC","STKaiti","KaiTi","FangSong","SimSun-ExtB","MingLiU-ExtB","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",serif}
@@ -1228,8 +1266,10 @@ body.incoming #experience>header,body.incoming #experience>.controls,body.incomi
 <div id="loading" role="status">
   <div class="boot-stars" aria-hidden="true">✧　✦　✧</div>
   <div class="boot-title">一响新岁</div>
-  <div id="loading-text">正在点亮钟楼与星河</div>
-  <span class="boot-line" aria-hidden="true"></span>
+  <div id="loading-text">正在载入钟楼主程序</div>
+  <span class="boot-line" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <div id="loading-note">第 1 步 · 打开跨年广场</div>
+  <button hidden id="boot-retry" onclick="location.reload()">重新加载</button>
   <noscript>请用支持 JavaScript 和 WebGL 2 的浏览器打开此网页。聊天文件预览无法播放时，请先保存并解压。</noscript>
 </div>
 <main id="experience">
@@ -1251,7 +1291,7 @@ body.incoming #experience>header,body.incoming #experience>.controls,body.incomi
   </button>
   <div id="sky-touch" hidden aria-hidden="true"></div>
   <div id="cut" aria-hidden="true"></div>
-  <div id="reference-sheet" hidden><img id="reference-image" alt="用户指定的舞狮奶蛙原图，双手托狮，左脚抬起"></div>
+  <div id="reference-sheet" hidden><span id="reference-note" role="status" hidden></span><img id="reference-image" hidden alt="用户指定的舞狮奶蛙原图，双手托狮，左脚抬起"></div>
   <div id="studio-tabs" role="group" aria-label="奶蛙造型与动作" hidden>
     <button type="button" id="motion-tab" aria-pressed="false">点火动作</button>
     <button type="button" id="model-tab" aria-pressed="true">三维模型</button>
@@ -1308,9 +1348,95 @@ body.incoming #experience>header,body.incoming #experience>.controls,body.incomi
     <small>动态平衡随负载调整清晰度，最高画质在部分手机上可能较慢。</small>
   </div>
 </div>
-<aside id="failure" role="alert" hidden><h2>打开跨年钟楼</h2><p>这个浏览器暂时无法绘制三维场景。请用支持 WebGL 2 的系统浏览器打开本页。</p><button onclick="location.reload()">重新加载</button></aside>
+<aside id="failure" role="alert" hidden><h2>打开跨年钟楼</h2><p>这个浏览器暂时无法绘制三维场景。请用支持 WebGL 2 的系统浏览器打开本页。</p><small id="failure-code"></small><button onclick="location.reload()">重新加载</button></aside>
 
-<script defer src="./clock-9I62VFRC.js" onerror="document.getElementById('loading').hidden=true;document.getElementById('failure').hidden=false;document.querySelector('#failure p').textContent='未能载入网页，请核对资源目录或网络后重新打开。'"></script></body><!-- Three.js
+<script>// Keep this independent of the deferred WebGL bundle and ES2019 parser.
+(function(){
+  var doc=document, by=function(id){return doc.getElementById(id)};
+  var flag='SCRIPT',done=false,failed=false,timer,slow;
+  var box=by('loading'),alert=by('failure'),label=by('loading-text'),note=by('loading-note');
+  var advice={
+    SCRIPT:'钟楼主程序没有下载完成。请换用稳定的网络再试一次。',
+    PARSE:'当前浏览器未能运行钟楼主程序。请更新微信或 QQ，或用手机自带浏览器打开。',
+    ENGINE:'浏览器未能启动三维绘图。可先关闭其他页面，再用手机自带浏览器打开。',
+    GL:'当前环境未能开启 WebGL 2。请更新浏览器，或复制链接到支持三维绘图的浏览器。',
+    CANVAS:'设备暂时无法绘制场景贴图。请关闭其他页面、释放内存后重试。',
+    TOWN:'古镇场景未能建好。请关闭其他占用内存的页面后重试。',
+    FRAME:'广场的第一帧未能绘制。请关闭其他页面后重试，或换用系统浏览器。',
+    GPU:'图形资源已被系统回收。请关闭其他占用内存的页面再试。',
+    DRAW:'画面绘制中断。请关闭其他页面后重试，或使用系统浏览器。'
+  };
+  function cancel(){clearTimeout(timer);clearTimeout(slow)}
+  function fail(code,reason){
+    if(failed)return;
+    cancel();failed=true;
+    var id=code||flag;
+    box.hidden=true;
+    alert.querySelector('p').textContent=reason||advice[id]||advice.FRAME;
+    by('failure-code').textContent='V007.1 · '+id;
+    alert.hidden=false;
+    doc.body.classList.add('boot-failed');
+    alert.querySelector('button').focus();
+  }
+  function watch(){
+    cancel();
+    slow=setTimeout(function(){
+      if(done||failed||doc.hidden)return;
+      note.textContent=flag==='SCRIPT'?'正在等待主程序，可切换网络后重试':'首次绘制需要一些时间';
+      by('boot-retry').hidden=false;
+    },8500);
+    timer=setTimeout(function(){if(!doc.hidden&&!done)fail(flag)},flag==='SCRIPT'?32000:40000);
+  }
+  function step(code,title,info){
+    if(done||failed)return;
+    flag=code;box.setAttribute('data-stage',code);
+    label.textContent=title;note.textContent=info||'';
+    by('boot-retry').hidden=true;
+    watch();
+  }
+  // Retry a failed network load once on this same Pages site. Do not
+  // execute a second bundle if startup has already begun or timed out.
+  function retryScript(original){
+    if(done||failed||flag!=='SCRIPT')return;
+    var path=original.getAttribute('src')||'';
+    if(!/^\.\/clock-[A-Z0-9]{8}\.js$/.test(path)){fail('SCRIPT');return}
+    step('SCRIPT','主程序下载中断，正在重试','仍从同一座钟楼取回资源');
+    setTimeout(function(){
+      if(done||failed||flag!=='SCRIPT')return;
+      var replacement=doc.createElement('script');
+      replacement.src=path+'?retry='+Date.now().toString(36);
+      replacement.onerror=function(){if(flag==='SCRIPT')fail('SCRIPT')};
+      doc.body.appendChild(replacement);
+    },720);
+  }
+  var api={
+    fail:fail,step:step,retryScript:retryScript,stopped:function(){return failed},
+    note:function(s){if(flag==='MODELS'&&!done&&!failed)note.textContent=s},
+    ready:function(){if(!failed){done=true;cancel();box.hidden=true;doc.body.setAttribute('data-rendered','true')}}
+  };
+  window.bootClock=api;
+  window.addEventListener('error',function(e){
+    if(done||failed||!e.message||e.target!==window)return;
+    if((e.filename||'').indexOf('clock-')>=0||location.protocol==='file:')fail(flag==='SCRIPT'?'PARSE':flag);
+  });
+  doc.addEventListener('visibilitychange',function(){
+    if(!done&&!failed){if(doc.hidden)cancel();else watch()}
+  });
+  // DOM helpers absent in some embedded browser versions.
+  if(window.Element&&!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(){
+    while(this.firstChild)this.removeChild(this.firstChild);
+    for(var i=0;i<arguments.length;i++){
+      var v=arguments[i];this.appendChild(typeof v==='string'?doc.createTextNode(v):v);
+    }
+  };
+  if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){
+    if(a instanceof RegExp)return this.replace(a,b);
+    return this.split(a).join(b);
+  };
+  step('SCRIPT','正在载入钟楼主程序','第 1 步 · 打开跨年广场');
+})();
+</script>
+<script defer src="./clock-2GVWTU2I.js" onerror="window.bootClock.retryScript(this)"></script></body><!-- Three.js
 The MIT License
 
 Copyright © 2010-2024 three.js authors
